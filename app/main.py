@@ -1,6 +1,9 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from app.chat import ChatRequest, reply
+from app.config import ROOT
 from app.index import IndexNotReady, search
 from app.lessons import load_lessons
 from app.llm import LLMError, get_llm
@@ -19,6 +22,11 @@ SYSTEM_PROMPT = (
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     lesson_id: str | None = None  # leave out to search every lesson
+
+
+@app.get("/", include_in_schema=False)
+def chat_page():
+    return FileResponse(ROOT / "app" / "static" / "chat.html")
 
 
 @app.get("/health")
@@ -47,3 +55,15 @@ def ask(body: Question):
     # These are the sections that were searched up, not proof of which one the answer used.
     sources = list(dict.fromkeys(f"{c['lesson']} > {c['section']}" for c in found))
     return {"answer": answer, "sources": sources}
+
+
+@app.post("/chat")
+def chat(body: ChatRequest):
+    if body.lesson_id is not None and body.lesson_id not in load_lessons():
+        raise HTTPException(404, "Unknown lesson")
+    try:
+        return reply(body)
+    except IndexNotReady as error:
+        raise HTTPException(503, str(error)) from error
+    except LLMError as error:
+        raise HTTPException(502, str(error)) from error

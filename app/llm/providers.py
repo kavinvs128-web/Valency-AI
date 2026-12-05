@@ -22,7 +22,7 @@ def _post(url: str, payload: dict, headers: dict | None = None) -> dict:
 class FakeLLM:
     """No model at all. Lets the app and tests run offline."""
 
-    def generate(self, system: str, user: str) -> str:
+    def generate(self, system: str, user: str, schema: dict | None = None) -> str:
         return "[fake model] No real model is configured."
 
 
@@ -30,8 +30,9 @@ class OllamaLLM:
     def __init__(self, url: str, model: str):
         self.url, self.model = url.rstrip("/"), model
 
-    def generate(self, system: str, user: str) -> str:
+    def generate(self, system: str, user: str, schema: dict | None = None) -> str:
         data = _post(f"{self.url}/api/chat", {
+            **({"format": "json"} if schema else {}),
             "model": self.model,
             "stream": False,
             "options": {"temperature": 0.3},
@@ -50,13 +51,16 @@ class GeminiLLM:
     def __init__(self, key: str, model: str):
         self.key, self.model = key, model
 
-    def generate(self, system: str, user: str) -> str:
+    def generate(self, system: str, user: str, schema: dict | None = None) -> str:
+        config = {"temperature": 0.3}
+        if schema:
+            config |= {"responseMimeType": "application/json", "responseSchema": schema}
         data = _post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",
             {
                 "systemInstruction": {"parts": [{"text": system}]},
                 "contents": [{"role": "user", "parts": [{"text": user}]}],
-                "generationConfig": {"temperature": 0.3},
+                "generationConfig": config,
             },
             {"x-goog-api-key": self.key},
         )

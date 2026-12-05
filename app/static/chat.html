@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valency AI Tutor</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+  main { max-width: 760px; margin: 0 auto; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 0 16px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; }
+  h1 { font-size: 1.15rem; margin: 0 auto 0 0; }
+  select, button, input { font: inherit; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: inherit; padding: 8px 12px; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
+  .msg { padding: 10px 14px; border-radius: 12px; max-width: 88%; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+  .student { align-self: flex-end; background: #1d4ed8; color: #fff; }
+  .tutor { align-self: flex-start; background: #1e293b; }
+  .error { align-self: center; background: #7f1d1d; color: #fff; }
+  .sources { margin-top: 8px; font-size: .8rem; color: #94a3b8; }
+  form { display: flex; gap: 8px; padding: 12px 0 16px; }
+  input { flex: 1; min-width: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Valency AI Tutor</h1>
+    <select id="lesson" aria-label="Lesson"><option value="">All lessons</option></select>
+    <button id="reset" type="button">New chat</button>
+  </header>
+  <div id="log" aria-live="polite"></div>
+  <form id="form">
+    <input id="text" maxlength="500" placeholder="Ask a chemistry question" aria-label="Your question" autocomplete="off" required>
+    <button id="send">Send</button>
+  </form>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let history = [];
+  let conversation = 0;
+
+  // textContent only: replies and typed text are never treated as HTML.
+  function show(kind, text, sources = []) {
+    const box = document.createElement("div");
+    box.className = `msg ${kind}`;
+    box.textContent = text;
+    if (sources.length) {
+      const note = document.createElement("div");
+      note.className = "sources";
+      note.textContent = "From: " + sources.join("; ");
+      box.append(note);
+    }
+    $("log").append(box);
+    $("log").scrollTop = $("log").scrollHeight;
+    return box;
+  }
+
+  function reset() {
+    conversation += 1;
+    history = [];
+    $("log").replaceChildren();
+    $("send").disabled = false;
+    show("tutor", "Hi! Ask me about your chemistry lessons.");
+  }
+
+  async function send(event) {
+    event.preventDefault();
+    const message = $("text").value.trim();
+    if (!message || $("send").disabled) return;
+    const mine = conversation;
+    show("student", message);
+    $("text").value = "";
+    $("send").disabled = true;
+    const waiting = show("tutor", "Thinking...");
+    try {
+      const response = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, history: history.slice(-10), lesson_id: $("lesson").value || null }),
+      });
+      const data = await response.json();
+      if (mine !== conversation) return;
+      if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${response.status}`);
+      waiting.remove();
+      show("tutor", data.answer, data.sources);
+      history.push({ role: "student", text: message }, { role: "tutor", text: data.answer.slice(0, 4000) || "(no reply)" });
+    } catch (error) {
+      if (mine !== conversation) return;
+      waiting.remove();
+      show("error", `Could not get an answer: ${error.message}`);
+      $("text").value = message;
+    }
+    $("send").disabled = false;
+    $("text").focus();
+  }
+
+  $("form").addEventListener("submit", send);
+  $("reset").addEventListener("click", reset);
+  $("lesson").addEventListener("change", reset);
+  fetch("/lessons").then((r) => r.json()).then((lessons) => {
+    for (const lesson of lessons) $("lesson").add(new Option(lesson.title, lesson.id));
+  });
+  reset();
+</script>
+</body>
+</html>

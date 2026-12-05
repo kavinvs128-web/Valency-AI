@@ -31,8 +31,13 @@ Build the index first, and again whenever lessons change:
 The index is `data/index.json`. Check search accuracy with `python -m evals.retrieval`.
 `python -m evals.run --search` runs the questions without naming a lesson.
 
+## Tutor chat (Phase 2)
+Start the server and open http://localhost:8000. `POST /chat` takes `message`, `history` and an optional `lesson_id`.
+The server stores no conversations; the page sends recent history each time.
+Test conversations: `python -m evals.chat_run`.
+
 ## Status
-Phase 1: section search over the lessons. Chat history, chemistry tools and research are later phases.
+Phase 2: tutor chat over section search. Chemistry tools and research are later phases.
 There is no login or rate limit yet, so do not expose it publicly.
 
 ## Score the model
