@@ -18,12 +18,16 @@ WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 PUBCHEM_API = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name"
 USER_AGENT = "ValencyAI/0.1 (educational chemistry tutor)"
 CACHE_SECONDS = 7 * 24 * 3600
-ARTICLE_CHARS = 6000
+ARTICLE_CHARS = 8000
+SECOND_ARTICLE_CHARS = 3500
+INTRO_CHARS = 3500
 _SKIP_SECTIONS = {"references", "see also", "external links", "further reading", "notes", "bibliography"}
 # Words students use, and the headings Wikipedia uses for the same thing.
 _SYNONYMS = {"use": "application", "used": "application", "uses": "application", "dangerous": "safety",
              "harmful": "health", "toxic": "toxicity", "made": "production", "make": "production",
-             "found": "occurrence", "discovered": "history"}
+             "found": "occurrence", "discovered": "history discovery",
+             "material": "electrode electrolyte component composition design",
+             "materials": "electrode electrolyte component composition design"}
 
 
 class ResearchError(Exception):
@@ -69,19 +73,29 @@ def fetch_json(url: str, params: dict | None = None) -> dict | None:
 
 def _words(text: str) -> set[str]:
     words = set(re.findall(r"[a-z]{3,}", text.lower()))
-    words |= {_SYNONYMS[w] for w in words if w in _SYNONYMS}
+    words |= {extra for w in words for extra in _SYNONYMS.get(w, "").split()}
     return {w.rstrip("s") for w in words}
+
+
+def _sections(parts: list[str]) -> list[tuple[str, str]]:
+    """(heading, body) pairs. A subsection is named with the headings above it, e.g. "Design > Electrolytes"."""
+    found, above = [], []
+    for i in range(1, len(parts) - 2, 3):
+        level, heading, body = len(parts[i]), parts[i + 1], parts[i + 2].strip()
+        above = [(depth, name) for depth, name in above if depth < level] + [(level, heading)]
+        if not any(name.lower() in _SKIP_SECTIONS for _, name in above):
+            found.append((" > ".join(name for _, name in above), body))
+    return found
 
 
 def pick_sections(article: str, question: str, limit: int = ARTICLE_CHARS) -> str:
     """The introduction plus the sections that best match the question."""
     parts = re.split(r"^(={2,})\s*(.+?)\s*\1\s*$", article, flags=re.MULTILINE)
-    intro = parts[0].strip()[:2000]
-    sections = [(parts[i + 1], parts[i + 2].strip()) for i in range(1, len(parts) - 2, 3)]
+    intro = parts[0].strip()[:min(INTRO_CHARS, limit)]
     wanted = _words(question)
     scored = []
-    for position, (heading, body) in enumerate(sections):
-        if body and heading.lower() not in _SKIP_SECTIONS:
+    for position, (heading, body) in enumerate(_sections(parts)):
+        if body:
             score = 10 * len(wanted & _words(heading)) + len(wanted & _words(body[:1500]))
             scored.append((-score, position, heading, body))
     chosen, size = [intro], len(intro)
@@ -99,11 +113,21 @@ def _page_url(title: str) -> str:
     return f"https://en.wikipedia.org/wiki/{quote(title.replace(' ', '_'), safe='()_,')}"
 
 
-def wikipedia(topic: str, question: str) -> list[dict]:
+def prefer_named(titles: list[str], names: list[str]) -> list[str]:
+    """Moves articles about the thing actually named ahead of the search engine's order."""
+    asked = [f" {name.lower()} " for name in names if name]
+
+    def rank(title: str) -> int:
+        return -len(title) if any(f" {title.lower()} " in name for name in asked) else 0
+
+    return sorted(titles, key=rank)
+
+
+def wikipedia(topic: str, question: str, compound: str = "") -> list[dict]:
     found = fetch_json(WIKIPEDIA_API, {"action": "query", "list": "search", "srsearch": topic,
-                                       "srlimit": 2, "format": "json"})
+                                       "srlimit": 5, "format": "json"})
     try:
-        titles = [hit["title"] for hit in found["query"]["search"]]
+        titles = prefer_named([hit["title"] for hit in found["query"]["search"]], [topic, compound])[:2]
     except (KeyError, TypeError):
         return []
     results = []
@@ -114,8 +138,8 @@ def wikipedia(topic: str, question: str) -> list[dict]:
             article = data["query"]["pages"][0]["extract"]
         except (KeyError, IndexError, TypeError):
             continue
-        # The second article only adds its introduction.
-        text = pick_sections(article, question, ARTICLE_CHARS if rank == 0 else 900)
+        # The second article gets less room.
+        text = pick_sections(article, question, ARTICLE_CHARS if rank == 0 else SECOND_ARTICLE_CHARS)
         if text:
             results.append({"title": f"Wikipedia: {title}", "url": _page_url(title), "text": text})
     return results

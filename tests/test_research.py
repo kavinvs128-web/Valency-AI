@@ -67,7 +67,7 @@ def test_model_can_flag_unsafe(monkeypatch):
 
 def test_links_come_from_what_was_fetched(monkeypatch):
     item = {"title": "Wikipedia: Benzene", "url": "https://en.wikipedia.org/wiki/Benzene", "text": ARTICLE}
-    monkeypatch.setattr(sources, "wikipedia", lambda topic, question: [item])
+    monkeypatch.setattr(sources, "wikipedia", lambda *args: [item])
     use(monkeypatch, planned(), json.dumps({"answer": "Plastics.", "used": [1, 7, 1]}))
     data = post("what is benzene used for").json()
     assert data["links"] == [{"title": item["title"], "url": item["url"]}]
@@ -78,7 +78,7 @@ def test_one_failed_source_is_skipped(monkeypatch):
         raise sources.ResearchError("down")
     item = {"title": "W", "url": "https://en.wikipedia.org/wiki/X", "text": "x"}
     monkeypatch.setattr(sources, "pubchem", broken)
-    monkeypatch.setattr(sources, "wikipedia", lambda topic, question: [item])
+    monkeypatch.setattr(sources, "wikipedia", lambda *args: [item])
     assert answer.gather({"compound": "x", "topic": "x"}, "q") == ([item], ["down"])
 
 
@@ -91,7 +91,7 @@ def test_all_sources_down_is_an_error(monkeypatch):
 
 
 def test_nothing_found_does_not_ask_the_model_again(monkeypatch):
-    monkeypatch.setattr(sources, "wikipedia", lambda topic, question: [])
+    monkeypatch.setattr(sources, "wikipedia", lambda *args: [])
     use(monkeypatch, planned())
     assert "couldn't find" in post("what is zzz").json()["answer"]
 
@@ -135,3 +135,26 @@ def test_contact_goes_to_wikipedia_only(monkeypatch, tmp_path):
     sources.fetch_json(sources.PUBCHEM_API + "/water/description/JSON")
     assert "example.org" in agents[sources.WIKIPEDIA_API]
     assert "example.org" not in agents[sources.PUBCHEM_API + "/water/description/JSON"]
+
+
+def test_named_article_comes_before_search_order():
+    titles = ["Joseph Priestley", "Oxygen", "Experiments"]
+    assert sources.prefer_named(titles, ["discovery of oxygen", "oxygen"])[0] == "Oxygen"
+    titles = ["Lithium polymer battery", "Lithium", "Lithium-ion battery"]
+    assert sources.prefer_named(titles, ["lithium-ion battery materials", "lithium"])[0] == "Lithium-ion battery"
+    assert sources.prefer_named(["B", "A"], ["something else", ""]) == ["B", "A"]
+
+
+def test_materials_questions_reach_subsections():
+    article = ("Intro.\n\n== History ==\n" + "old materials " * 300 +
+               "\n\n== Design ==\n\n=== Electrolytes ===\nA lithium salt.\n\n== References ==\n\n=== Books ===\nNoise.")
+    text = sources.pick_sections(article, "what materials are used", 900)
+    assert "Design > Electrolytes" in text
+    assert "Noise" not in text
+
+
+def test_no_links_when_sources_do_not_answer(monkeypatch):
+    item = {"title": "W", "url": "https://en.wikipedia.org/wiki/X", "text": "x"}
+    monkeypatch.setattr(sources, "wikipedia", lambda *args: [item])
+    use(monkeypatch, planned(), json.dumps({"answered": False, "answer": "Not in the sources.", "used": [1]}))
+    assert post("boiling point of xqzvium").json()["links"] == []
