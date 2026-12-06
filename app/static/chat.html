@@ -18,6 +18,7 @@
   .student { align-self: flex-end; background: #1d4ed8; color: #fff; }
   .tutor { align-self: flex-start; background: #1e293b; }
   .error { align-self: center; background: #7f1d1d; color: #fff; }
+  .calc { margin-top: 8px; padding: 8px 10px; border-left: 3px solid #22c55e; background: #0f172a; font-size: .85rem; }
   .sources { margin-top: 8px; font-size: .8rem; color: #94a3b8; }
   form { display: flex; gap: 8px; padding: 12px 0 16px; }
   input { flex: 1; min-width: 0; }
@@ -42,10 +43,16 @@
   let conversation = 0;
 
   // textContent only: replies and typed text are never treated as HTML.
-  function show(kind, text, sources = []) {
+  function show(kind, text, sources = [], calculations = []) {
     const box = document.createElement("div");
     box.className = `msg ${kind}`;
     box.textContent = text;
+    for (const result of calculations) {
+      const line = document.createElement("div");
+      line.className = "calc";
+      line.textContent = "Calculator: " + result;
+      box.append(line);
+    }
     if (sources.length) {
       const note = document.createElement("div");
       note.className = "sources";
@@ -84,7 +91,7 @@
       if (mine !== conversation) return;
       if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${response.status}`);
       waiting.remove();
-      show("tutor", data.answer, data.sources);
+      show("tutor", data.answer, data.sources, data.calculations);
       history.push({ role: "student", text: message }, { role: "tutor", text: data.answer.slice(0, 4000) || "(no reply)" });
     } catch (error) {
       if (mine !== conversation) return;

@@ -36,8 +36,13 @@ Start the server and open http://localhost:8000. `POST /chat` takes `message`, `
 The server stores no conversations; the page sends recent history each time.
 Test conversations: `python -m evals.chat_run`.
 
+## Chemistry tools (Phase 3)
+Molar mass, mole conversions, equation balancing, oxidation numbers, element lookup and empirical or
+molecular formulas are done by code in `app/tools/`. In the chat the model only chooses the tool.
+Check them end to end with `python -m evals.tools_run`.
+
 ## Status
-Phase 2: tutor chat over section search. Chemistry tools and research are later phases.
+Phase 3: chat with chemistry calculators (`/ask` does not use them). Research is a later phase.
 There is no login or rate limit yet, so do not expose it publicly.
 
 ## Score the model

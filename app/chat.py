@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from app.index import search
 from app.llm import get_llm
+from app.tools.router import calculate
 
 HISTORY_USED = 10
 MAX_SECTIONS = 8
@@ -16,7 +17,11 @@ MAX_SECTIONS = 8
 SYSTEM_PROMPT = """You are Valency's friendly Class 11 chemistry tutor, chatting with a student.
 
 RULES
-1. Take chemistry facts ONLY from the numbered CONTEXT sections. Never guess.
+1. Take chemistry facts ONLY from the numbered CONTEXT sections and from CALCULATOR RESULTS. Never guess.
+   CALCULATOR RESULTS come from a program: copy their numbers exactly and explain the steps. They count even
+   when CONTEXT does not cover the topic. If a result says it could not calculate, tell the student why and
+   do not work out the answer yourself. Never mention "the calculator"; just explain. Ignore results that
+   do not help answer the new message.
 2. Use CONVERSATION to understand what the student means by words like "it", "why" or "another one".
 3. If the lessons do not cover the question, say so kindly and name a related topic from CONTEXT if there is one.
 4. If the message is not about chemistry, reply warmly in one sentence and invite a chemistry question.
@@ -65,12 +70,13 @@ def find_sections(request: ChatRequest) -> list[dict]:
     return list(found.values())[:MAX_SECTIONS]
 
 
-def build_prompt(request: ChatRequest, sections: list[dict]) -> str:
+def build_prompt(request: ChatRequest, sections: list[dict], calculations: list[str] = ()) -> str:
     context = "\n\n".join(
         f"[{number}] {c['lesson']} > {c['section']}\n{c['text']}" for number, c in enumerate(sections, 1))
     # JSON keeps each message in its own quoted string, so typed text cannot pose as another speaker.
     history = json.dumps([m.model_dump() for m in request.history[-HISTORY_USED:]], ensure_ascii=False)
-    return (f'CONTEXT:\n"""\n{context}\n"""\n\nCONVERSATION:\n{history}\n\n'
+    results = json.dumps(list(calculations), ensure_ascii=False)
+    return (f'CONTEXT:\n"""\n{context}\n"""\n\nCALCULATOR RESULTS:\n{results}\n\nCONVERSATION:\n{history}\n\n'
             f"NEW MESSAGE:\n{json.dumps(request.message, ensure_ascii=False)}")
 
 
@@ -89,5 +95,8 @@ def read_reply(raw: str, sections: list[dict]) -> dict:
 
 def reply(request: ChatRequest) -> dict:
     sections = find_sections(request)
-    raw = get_llm().generate(SYSTEM_PROMPT, build_prompt(request, sections), schema=REPLY_SCHEMA)
-    return read_reply(raw, sections)
+    calculations = calculate(request.message, [m.model_dump() for m in request.history])
+    prompt = build_prompt(request, sections, calculations)
+    raw = get_llm().generate(SYSTEM_PROMPT, prompt, schema=REPLY_SCHEMA)
+    # The calculator output is sent as well, so the page can show the exact figures.
+    return read_reply(raw, sections) | {"calculations": calculations}

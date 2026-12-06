@@ -1,0 +1,15 @@
+{"message": "What is the molar mass of CuSO4.5H2O?", "must": ["249.5"]}
+{"message": "Calculate the molar mass of calcium hydroxide.", "must": ["74"]}
+{"message": "How many moles are in 90 g of glucose, C6H12O6?", "must": ["0.5"]}
+{"message": "How many molecules are present in 4.4 g of CO2?", "must": ["6.022"]}
+{"message": "What volume does 8 g of oxygen gas occupy at STP?", "must": ["5.6"]}
+{"message": "Balance NH3 + O2 -> NO + H2O", "must": ["4 NH3 + 5 O2", "4 NO + 6 H2O"]}
+{"message": "balance this: Al + HCl -> AlCl3 + H2", "must": ["2 Al + 6 HCl", "3 H2"]}
+{"message": "Balance the combustion C3H8 + O2 -> CO2 + H2O", "must": ["5 O2", "3 CO2", "4 H2O"]}
+{"message": "What is the oxidation number of S in Na2S4O6?", "must": ["2.5"]}
+{"message": "oxidation state of Cr in the dichromate ion Cr2O7 2-", "must": ["+6"]}
+{"message": "Which group and period is bromine in?", "must": ["17", "4"]}
+{"message": "A compound has C 85.7% and H 14.3% and molecular mass 56. What are its empirical and molecular formulas?", "must": ["CH2", "C4H8"]}
+{"message": "Balance H2 -> O2", "must": ["balance"]}
+{"turns_before": ["What is the molar mass of water?"], "message": "and of carbon dioxide?", "must": ["44"]}
+{"turns_before": ["How many moles are in 36 g of water?"], "message": "what about 90 g?", "must": ["5"]}
