@@ -54,8 +54,15 @@ service. Run this service on port 8000 alongside the website.
 Before putting it on a server, set `AI_SERVICE_KEY` in `.env` (and `VALENCY_AI_KEY` in the website's
 backend) to the same long random string; the built-in chat page then stops working, by design.
 
+## Practice quizzes
+`POST /quiz` (`lesson_id`, optional `count` 3-10 and `avoid`) writes multiple-choice questions from one lesson.
+Code drops malformed, repeated or self-answering questions, a second model call answers each one blind and
+disputed ones are dropped, and the options are shuffled. This lowers mistakes but cannot rule them out.
+The website shows a "Practice quiz" panel and saves results to the Reaction Log.
+Make one quiz per lesson for review with `python -m evals.quiz_run`.
+
 ## Status
-Phase 5, first part: website chat. Quizzes and personalisation from past attempts are not built yet.
+Phase 5: website chat and quizzes. Personalisation from past attempts is not built yet.
 Without `AI_SERVICE_KEY` anyone who can reach this service can use it, so do not expose it publicly.
 It has no rate limit of its own; the website's backend does that.
 

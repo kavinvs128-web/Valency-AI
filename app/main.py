@@ -9,6 +9,7 @@ from app.config import ROOT, setting
 from app.index import IndexNotReady, search
 from app.lessons import load_lessons
 from app.llm import LLMError, get_llm
+from app.quiz import QuizRequest, make_quiz
 from app.research.answer import research
 from app.research.sources import ResearchError
 
@@ -80,6 +81,16 @@ def research_mode(body: ChatRequest):
     try:
         return research(body)
     except (LLMError, ResearchError) as error:
+        raise HTTPException(502, str(error)) from error
+
+
+@app.post("/quiz", dependencies=PROTECTED)
+def quiz(body: QuizRequest):
+    if body.lesson_id not in load_lessons():
+        raise HTTPException(404, "Unknown lesson")
+    try:
+        return make_quiz(body)
+    except LLMError as error:
         raise HTTPException(502, str(error)) from error
 
 

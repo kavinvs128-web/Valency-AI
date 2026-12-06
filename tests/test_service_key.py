@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 client = TestClient(app)
-ROUTES = ["/ask", "/chat", "/research"]
+ROUTES = ["/ask", "/chat", "/research", "/quiz"]
 
 
 @pytest.mark.parametrize("route", ROUTES)
