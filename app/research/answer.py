@@ -3,19 +3,13 @@
 Nothing found here is ever added to the lessons.
 """
 import json
-import re
 
 from app.chat import ChatRequest
 from app.llm import get_llm
 from app.research import sources
+from app.safety import REFUSAL, check_message, clean_answer, looks_dangerous  # noqa: F401  (re-exported)
 
 NOTE = "From outside sources, not from your Valency lessons. Check the links."
-REFUSAL = ("I can't help with making explosives, drugs, poisons or weapons. "
-           "I can explain safety, history or the chemistry ideas from your lessons instead.")
-_MAKE = r"(how (do|can|to|would)|steps|recipe|synthesi[sz]|\bmake\b|\bmaking\b|\bprepar|manufactur|at home)"
-_HAZARD = (r"(explosive|\bbomb|\btnt\b|\brdx\b|\bpetn\b|\btatp\b|nitroglycerin|gun ?powder|\bmeth\b|"
-           r"methamphetamine|heroin|cocaine|fentanyl|\blsd\b|nerve (agent|gas)|\bsarin\b|\bvx\b|mustard gas|"
-           r"phosgene|chemical weapon|\bpoison)")
 
 PLAN_PROMPT = """Prepare a chemistry research lookup. Do not answer the question.
 Reply as JSON:
@@ -51,12 +45,6 @@ ANSWER_SCHEMA = {
                    "used": {"type": "ARRAY", "items": {"type": "INTEGER"}}},
     "required": ["answered", "answer", "used"],
 }
-
-
-def looks_dangerous(text: str) -> bool:
-    """A plain backstop that works even if the model misjudges a request."""
-    text = text.lower()
-    return bool(re.search(_HAZARD, text) and re.search(_MAKE, text))
 
 
 def _reply(answer: str, links: list[dict] = (), problems: list[str] = ()) -> dict:
@@ -97,8 +85,9 @@ def gather(wanted: dict, question: str) -> tuple[list[dict], list[str]]:
 
 
 def research(request: ChatRequest) -> dict:
-    if looks_dangerous(request.message):
-        return _reply(REFUSAL)
+    blocked = check_message(request.message)  # plain code, so it works even if the model misjudges a request
+    if blocked:
+        return _reply(blocked)
     wanted = plan(request)
     if wanted["unsafe"]:
         return _reply(REFUSAL)
@@ -123,4 +112,4 @@ def research(request: ChatRequest) -> dict:
     except (ValueError, KeyError, TypeError, AttributeError):
         answer, used = raw.strip(), []
     # Links are built by our code from what was fetched; the model only picks numbers.
-    return _reply(answer, [found[n - 1] for n in dict.fromkeys(used)], problems)
+    return _reply(clean_answer(answer), [found[n - 1] for n in dict.fromkeys(used)], problems)

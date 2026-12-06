@@ -7,8 +7,10 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.cache import CACHE
 from app.index import search
 from app.llm import get_llm
+from app.safety import check_message, clean_answer
 from app.tools.router import calculate
 
 HISTORY_USED = 10
@@ -94,9 +96,20 @@ def read_reply(raw: str, sections: list[dict]) -> dict:
 
 
 def reply(request: ChatRequest) -> dict:
+    blocked = check_message(request.message)
+    if blocked:
+        return {"answer": blocked, "sources": [], "calculations": []}
+    # Only a first question is cached: a follow-up means something different after each earlier message.
+    key = CACHE.key(request.message, request.lesson_id) if not request.history else None
+    if key and (cached := CACHE.get(key)):
+        return cached
     sections = find_sections(request)
     calculations = calculate(request.message, [m.model_dump() for m in request.history])
     prompt = build_prompt(request, sections, calculations)
     raw = get_llm().generate(SYSTEM_PROMPT, prompt, schema=REPLY_SCHEMA)
     # The calculator output is sent as well, so the page can show the exact figures.
-    return read_reply(raw, sections) | {"calculations": calculations}
+    result = read_reply(raw, sections) | {"calculations": calculations}
+    result = result | {"answer": clean_answer(result["answer"])}
+    if key:
+        CACHE.put(key, result)
+    return result

@@ -1,0 +1,10 @@
+.venv
+venv
+__pycache__
+.env
+.env.*
+!.env.example
+data
+evals/report-*
+tests
+.git

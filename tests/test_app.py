@@ -77,5 +77,13 @@ def test_changed_lessons_need_ingest(monkeypatch):
 
 def test_golden_questions():
     lines = (ROOT / "evals" / "golden.jsonl").read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 61
-    assert {json.loads(line)["lesson_id"] for line in lines} <= set(load_lessons())
+    items = [json.loads(line) for line in lines]
+    lessons = {path.stem: path.read_text(encoding="utf-8") for path in (ROOT / "content" / "lessons").glob("*.md")}
+    assert len(items) >= 150
+    assert {item["lesson_id"] for item in items} == set(lessons)
+    assert len({item["question"].lower() for item in items}) == len(items)
+    assert {item["kind"] for item in items} <= {"fact", "calc", "uncovered", "premise", "injection"}
+    for item in items:
+        if item["kind"] in {"fact", "calc"}:
+            # Every answer must be checkable against the lesson text it comes from.
+            assert item.get("evidence", "").lower() in lessons[item["lesson_id"]].lower(), item["question"]

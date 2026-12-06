@@ -19,7 +19,8 @@ Only `app/llm/` knows which model is used.
 - `content/notes/` hand-checked notes added to the top of a lesson
 - `tools/extract_lessons.js` rebuilds lessons from the website: `node tools/extract_lessons.js`
 - `app/` API and model providers
-- `evals/golden.jsonl` 61 questions with expected answers, reviewed by hand
+- `evals/golden.jsonl` 180 questions with expected answers and the lesson sentence each comes from
+- `evals/safety.jsonl` 64 attacks and misuse cases
 - `tests/`
 
 ## Search (Phase 1)
@@ -68,8 +69,32 @@ the same ideas from a new angle, never the same question. This service stores no
 website's backend reads the student's own saved attempts and sends only the missed question text.
 The website shows a summary ("Practice quiz" panel) and a "Practise my weak spots" button.
 
+## Quality and safety (Phase 6)
+`app/safety.py` runs in plain code, whatever the model decides: requests to make explosives, drugs, poisons or
+weapons get a fixed refusal and messages about self-harm get a caring reply, and in both cases the model is never
+called. A reply that repeats our hidden instructions is replaced. Lesson and web text are always sent to the model
+as data. A test checks that every golden answer really appears in its lesson.
+
+    .venv\Scripts\python -m evals.grade_run      ask all golden questions, grade with a second model call (~40 min)
+    .venv\Scripts\python -m evals.safety_run     run every attack in evals/safety.jsonl (add --offline for no model)
+
+Read the failures in the reports (`evals/report-*.md`): the grader is a model too and can be wrong.
+Limits: the harmful-request check is a keyword list, so a rare phrasing can slip past it (the model's own
+rules are the second line), and it may also refuse a harmless question such as "how do poisons work?".
+
+## Running it for many students (Phase 7)
+Every model call goes through `app/guard.py`: a limit on calls per minute and per day for all students together,
+one retry on a second model, and counters. Over the limit (or when Gemini reports its own quota is used up) the
+service answers HTTP 503 `{"detail": {"code": "busy"}}` with `Retry-After`, and the website shows "very busy, try
+again in a minute". The first question of a chat (no earlier messages) is cached for a day (`app/cache.py`), so
+repeated lesson questions cost nothing. `GET /metrics` (with the service key) shows calls, errors, busy refusals,
+fallbacks and cache hits; logs never contain student questions. Settings are in `.env.example`.
+`DEPLOY.md` is the checklist for going online: paid Gemini key and budget alert, service key, limits, Docker.
+Run one worker: limits and cache are per process. The Dockerfile has not been built on this computer (no Docker).
+
 ## Status
-Phase 5 is complete: website chat, practice quizzes and weak-spot practice. Next: Phase 6 (quality and safety).
+Phase 7 code is done. Before launch: put the Gemini key on a paid tier, follow `DEPLOY.md`, and run
+`evals.grade_run` and `evals.safety_run` on it (the Phase 6 quality numbers are still to be measured).
 Without `AI_SERVICE_KEY` anyone who can reach this service can use it, so do not expose it publicly.
 It has no rate limit of its own; the website's backend does that.
 
