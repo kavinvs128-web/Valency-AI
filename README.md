@@ -47,9 +47,17 @@ Only a search term or compound name is sent to them. Replies are cached for a we
 Wikipedia needs `WIKIPEDIA_CONTACT` in `.env` (an email or web address, sent only to Wikipedia), as its
 robot policy asks. Without it, only PubChem is used. Try `python -m evals.research_run`.
 
+## Website connection (Phase 5)
+Lesson pages on the website have an "Ask AI" button. The browser talks only to the website's backend
+(`POST /api/ai/chat`), which checks the student's sign-in, limits how often they can ask, and then calls this
+service. Run this service on port 8000 alongside the website.
+Before putting it on a server, set `AI_SERVICE_KEY` in `.env` (and `VALENCY_AI_KEY` in the website's
+backend) to the same long random string; the built-in chat page then stops working, by design.
+
 ## Status
-Phase 4: chat, calculators and research mode. Website connection is a later phase.
-There is no login or rate limit yet, so do not expose it publicly.
+Phase 5, first part: website chat. Quizzes and personalisation from past attempts are not built yet.
+Without `AI_SERVICE_KEY` anyone who can reach this service can use it, so do not expose it publicly.
+It has no rate limit of its own; the website's backend does that.
 
 ## Score the model
     .venv\Scripts\python -m evals.run --limit 2
