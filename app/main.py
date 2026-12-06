@@ -7,6 +7,8 @@ from app.config import ROOT
 from app.index import IndexNotReady, search
 from app.lessons import load_lessons
 from app.llm import LLMError, get_llm
+from app.research.answer import research
+from app.research.sources import ResearchError
 
 app = FastAPI(title="Valency AI")
 
@@ -55,6 +57,14 @@ def ask(body: Question):
     # These are the sections that were searched up, not proof of which one the answer used.
     sources = list(dict.fromkeys(f"{c['lesson']} > {c['section']}" for c in found))
     return {"answer": answer, "sources": sources}
+
+
+@app.post("/research")
+def research_mode(body: ChatRequest):
+    try:
+        return research(body)
+    except (LLMError, ResearchError) as error:
+        raise HTTPException(502, str(error)) from error
 
 
 @app.post("/chat")

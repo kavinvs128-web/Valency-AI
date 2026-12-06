@@ -20,6 +20,9 @@
   .error { align-self: center; background: #7f1d1d; color: #fff; }
   .calc { margin-top: 8px; padding: 8px 10px; border-left: 3px solid #22c55e; background: #0f172a; font-size: .85rem; }
   .sources { margin-top: 8px; font-size: .8rem; color: #94a3b8; }
+  .sources a { color: #7dd3fc; display: block; }
+  label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  label input { flex: none; }
   form { display: flex; gap: 8px; padding: 12px 0 16px; }
   input { flex: 1; min-width: 0; }
 </style>
@@ -28,6 +31,7 @@
 <main>
   <header>
     <h1>Valency AI Tutor</h1>
+    <label title="Answers from PubChem and Wikipedia instead of your lessons"><input id="research" type="checkbox">Research mode</label>
     <select id="lesson" aria-label="Lesson"><option value="">All lessons</option></select>
     <button id="reset" type="button">New chat</button>
   </header>
@@ -64,12 +68,33 @@
     return box;
   }
 
+  // Only links to the two research sites are made clickable.
+  function addLinks(box, links, text) {
+    const note = document.createElement("div");
+    note.className = "sources";
+    note.textContent = text;
+    for (const link of links) {
+      if (!/^https:\/\/(en\.wikipedia\.org|pubchem\.ncbi\.nlm\.nih\.gov)\//.test(link.url)) continue;
+      const anchor = document.createElement("a");
+      anchor.href = link.url;
+      anchor.textContent = link.title;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      note.append(anchor);
+    }
+    box.append(note);
+    $("log").scrollTop = $("log").scrollHeight;
+  }
+
   function reset() {
     conversation += 1;
     history = [];
     $("log").replaceChildren();
     $("send").disabled = false;
-    show("tutor", "Hi! Ask me about your chemistry lessons.");
+    $("lesson").disabled = $("research").checked;
+    show("tutor", $("research").checked
+      ? "Research mode: ask a real-world chemistry question. I search PubChem and Wikipedia."
+      : "Hi! Ask me about your chemistry lessons.");
   }
 
   async function send(event) {
@@ -82,16 +107,18 @@
     $("send").disabled = true;
     const waiting = show("tutor", "Thinking...");
     try {
-      const response = await fetch("/chat", {
+      const researching = $("research").checked;
+      const response = await fetch(researching ? "/research" : "/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history: history.slice(-10), lesson_id: $("lesson").value || null }),
+        body: JSON.stringify({ message, history: history.slice(-10), lesson_id: researching ? null : $("lesson").value || null }),
       });
       const data = await response.json();
       if (mine !== conversation) return;
       if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${response.status}`);
       waiting.remove();
-      show("tutor", data.answer, data.sources, data.calculations);
+      const box = show("tutor", data.answer, data.sources, data.calculations);
+      if (data.links) addLinks(box, data.links, data.note);
       history.push({ role: "student", text: message }, { role: "tutor", text: data.answer.slice(0, 4000) || "(no reply)" });
     } catch (error) {
       if (mine !== conversation) return;
@@ -106,6 +133,7 @@
   $("form").addEventListener("submit", send);
   $("reset").addEventListener("click", reset);
   $("lesson").addEventListener("change", reset);
+  $("research").addEventListener("change", reset);
   fetch("/lessons").then((r) => r.json()).then((lessons) => {
     for (const lesson of lessons) $("lesson").add(new Option(lesson.title, lesson.id));
   });

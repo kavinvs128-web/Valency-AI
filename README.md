@@ -41,8 +41,14 @@ Molar mass, mole conversions, equation balancing, oxidation numbers, element loo
 molecular formulas are done by code in `app/tools/`. In the chat the model only chooses the tool.
 Check them end to end with `python -m evals.tools_run`.
 
+## Research mode (Phase 4)
+`POST /research`, or the "Research mode" box on the chat page, answers from PubChem and Wikipedia with links.
+Only a search term or compound name is sent to them. Replies are cached for a week in `data/research/`.
+Wikipedia needs `WIKIPEDIA_CONTACT` in `.env` (an email or web address, sent only to Wikipedia), as its
+robot policy asks. Without it, only PubChem is used. Try `python -m evals.research_run`.
+
 ## Status
-Phase 3: chat with chemistry calculators (`/ask` does not use them). Research is a later phase.
+Phase 4: chat, calculators and research mode. Website connection is a later phase.
 There is no login or rate limit yet, so do not expose it publicly.
 
 ## Score the model
