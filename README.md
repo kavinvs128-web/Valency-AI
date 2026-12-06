@@ -61,8 +61,15 @@ disputed ones are dropped, and the options are shuffled. This lowers mistakes bu
 The website shows a "Practice quiz" panel and saves results to the Reaction Log.
 Make one quiz per lesson for review with `python -m evals.quiz_run`.
 
+## Personalisation
+`POST /quiz` also takes `missed`: up to 8 questions the student last got wrong (with their correct answers).
+The lesson sections about them are put first, and the model is asked for at least half the questions to test
+the same ideas from a new angle, never the same question. This service stores nothing about students: the
+website's backend reads the student's own saved attempts and sends only the missed question text.
+The website shows a summary ("Practice quiz" panel) and a "Practise my weak spots" button.
+
 ## Status
-Phase 5: website chat and quizzes. Personalisation from past attempts is not built yet.
+Phase 5 is complete: website chat, practice quizzes and weak-spot practice. Next: Phase 6 (quality and safety).
 Without `AI_SERVICE_KEY` anyone who can reach this service can use it, so do not expose it publicly.
 It has no rate limit of its own; the website's backend does that.
 

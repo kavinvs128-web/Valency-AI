@@ -95,3 +95,34 @@ def test_questions_that_give_away_the_answer_are_dropped():
     both = question(question="Which is bigger, sodium or chlorine?", options=["Sodium", "Chlorine", "Same", "Unknown"])
     short = question(question="How many radial nodes has a 4p orbital if l is 1?", options=["2", "1", "3", "4"])
     assert len(quiz.clean([both, short | {"question": "Another 2 question?"}], sections=1, avoid=[])) == 2
+
+
+def test_missed_questions_pull_their_sections_to_the_front(monkeypatch):
+    mole = [c for c in quiz.build_chunks() if c["lesson_id"] == "mole"]
+    wanted = mole[-1]
+    monkeypatch.setattr(quiz, "search_many", lambda questions, lesson, top_k: [[wanted]] * len(questions))
+    missed = [quiz.Missed(question="How many particles?", answer="6.022e23")]
+    for seed in range(5):
+        assert quiz.pick_context("mole", random.Random(seed), missed)[0]["hash"] == wanted["hash"]
+
+
+def test_no_missed_questions_means_no_extra_search(monkeypatch):
+    def fail(*args, **kwargs):
+        raise AssertionError("should not search")
+    monkeypatch.setattr(quiz, "search_many", fail)
+    assert quiz.pick_context("mole", random.Random(1))
+
+
+def test_missed_questions_reach_the_prompt_and_are_not_repeated(monkeypatch):
+    model = use(monkeypatch, [question(1), question(2, question="Fresh?"), question(3, question="Other?"),
+                              question(4, question="More?")], [1, 1, 1, 1])
+    monkeypatch.setattr(quiz, "search_many", lambda questions, lesson, top_k: [[]] * len(questions))
+    request = quiz.QuizRequest(lesson_id="mole", count=3, missed=[quiz.Missed(question="Question 1?", answer="x")])
+    result = quiz.make_quiz(request, random.Random(4))
+    assert 'MISSED QUESTIONS:\n[{"question": "Question 1?"' in model.prompts[0]
+    assert all(q["question"] != "Question 1?" for q in result["questions"])
+
+
+@pytest.mark.parametrize("missed", [[{"question": ""}], [{"question": "x" * 301}], [{"question": "q"}] * 9])
+def test_bad_missed_lists(missed):
+    assert client.post("/quiz", json={"lesson_id": "mole", "missed": missed}).status_code == 422

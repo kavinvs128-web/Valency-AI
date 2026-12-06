@@ -46,7 +46,8 @@ def _cosine(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b)) / norm if norm else 0.0
 
 
-def search(question: str, lesson_id: str | None = None, top_k: int = 6) -> list[dict]:
+def search_many(questions: list[str], lesson_id: str | None = None, top_k: int = 6) -> list[list[dict]]:
+    """One list of best sections per question. All questions are embedded in a single request."""
     embedder = get_embedder()
     index = _read()
     if index["model"] != embedder.name:
@@ -54,5 +55,10 @@ def search(question: str, lesson_id: str | None = None, top_k: int = 6) -> list[
     if {c["hash"] for c in index["chunks"]} != {c["hash"] for c in build_chunks()}:
         raise IndexNotReady("Lessons changed since the index was built. Run: python -m app.ingest")
     candidates = [c for c in index["chunks"] if not lesson_id or c["lesson_id"] == lesson_id]
-    vector = embedder.embed([question], query=True)[0]
-    return sorted(candidates, key=lambda c: _cosine(vector, c["vector"]), reverse=True)[:top_k]
+    vectors = embedder.embed(questions, query=True) if questions else []
+    return [sorted(candidates, key=lambda c: _cosine(vector, c["vector"]), reverse=True)[:top_k]
+            for vector in vectors]
+
+
+def search(question: str, lesson_id: str | None = None, top_k: int = 6) -> list[dict]:
+    return search_many([question], lesson_id, top_k)[0]

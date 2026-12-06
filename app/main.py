@@ -90,6 +90,8 @@ def quiz(body: QuizRequest):
         raise HTTPException(404, "Unknown lesson")
     try:
         return make_quiz(body)
+    except IndexNotReady as error:
+        raise HTTPException(503, str(error)) from error
     except LLMError as error:
         raise HTTPException(502, str(error)) from error
 
