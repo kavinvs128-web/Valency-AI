@@ -92,6 +92,12 @@ fallbacks and cache hits; logs never contain student questions. Settings are in 
 `DEPLOY.md` is the checklist for going online: paid Gemini key and budget alert, service key, limits, Docker.
 Run one worker: limits and cache are per process. The Dockerfile has not been built on this computer (no Docker).
 
+## Using Groq for the answers
+Set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, and optionally `GROQ_MODEL` / `GROQ_FALLBACK_MODEL` (see `.env.example`).
+Groq has no embedding models, so lesson search still uses Gemini and needs `GEMINI_API_KEY`. The free Groq plan
+allows about 8,000 tokens a minute per model, only one or two chats a minute for all students together.
+Student questions are sent to Groq: check its data terms before launch.
+
 ## Status
 Phase 7 code is done. Before launch: put the Gemini key on a paid tier, follow `DEPLOY.md`, and run
 `evals.grade_run` and `evals.safety_run` on it (the Phase 6 quality numbers are still to be measured).

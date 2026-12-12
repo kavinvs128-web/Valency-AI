@@ -1,7 +1,7 @@
 """The only place that knows which model is used. The rest of the app calls get_llm() and get_embedder()."""
 from app.config import setting
 from app.llm.embeddings import FakeEmbedder, GeminiEmbedder
-from app.llm.providers import FakeLLM, GeminiLLM, LLMError, OllamaLLM
+from app.llm.providers import FakeLLM, GeminiLLM, GroqLLM, LLMError, OllamaLLM
 
 __all__ = ["get_llm", "get_embedder", "LLMError"]
 
@@ -13,7 +13,14 @@ def _gemini_key() -> str:
     return key
 
 
-def _model(name: str, gemini_model: str = ""):
+def _groq_key() -> str:
+    key = setting("GROQ_API_KEY")
+    if not key:
+        raise LLMError("Set GROQ_API_KEY in .env")
+    return key
+
+
+def _model(name: str, model_name: str = ""):
     if name == "fake":
         return FakeLLM()
     if name == "ollama":
@@ -22,7 +29,9 @@ def _model(name: str, gemini_model: str = ""):
             raise LLMError("Set OLLAMA_MODEL in .env")
         return OllamaLLM(setting("OLLAMA_URL", "http://localhost:11434"), model)
     if name == "gemini":
-        return GeminiLLM(_gemini_key(), gemini_model or setting("GEMINI_MODEL", "gemini-3.1-flash-lite"))
+        return GeminiLLM(_gemini_key(), model_name or setting("GEMINI_MODEL", "gemini-3.1-flash-lite"))
+    if name == "groq":
+        return GroqLLM(_groq_key(), model_name or setting("GROQ_MODEL", "openai/gpt-oss-120b"))
     raise LLMError(f"Unknown LLM_PROVIDER: {name}")
 
 
@@ -32,8 +41,8 @@ def get_llm():
 
     name = setting("LLM_PROVIDER", "fake")
     main = _model(name)
-    spare = setting("GEMINI_FALLBACK_MODEL")
-    fallback = _model("gemini", spare) if name == "gemini" and spare and spare != setting("GEMINI_MODEL") else None
+    spare = setting(f"{name.upper()}_FALLBACK_MODEL") if name in ("gemini", "groq") else ""
+    fallback = _model(name, spare) if spare and spare != main.model else None
     return GuardedLLM(main, fallback)
 
 
@@ -41,7 +50,9 @@ def get_embedder():
     """Search embeddings. Defaults to the same provider as the answers."""
     from app.guard import GuardedEmbedder
 
-    name = setting("EMBED_PROVIDER", setting("LLM_PROVIDER", "fake"))
+    # Groq has no embedding models, so search stays on Gemini when Groq writes the answers.
+    answers = setting("LLM_PROVIDER", "fake")
+    name = setting("EMBED_PROVIDER", "gemini" if answers == "groq" else answers)
     if name == "fake":
         return GuardedEmbedder(FakeEmbedder())
     if name == "gemini":

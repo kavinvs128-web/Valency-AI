@@ -15,7 +15,7 @@ from collections import defaultdict
 
 from app.chat import ChatRequest, reply
 from app.config import ROOT, setting
-from app.llm import LLMError, get_llm
+from app.llm import LLMError, _model, get_llm
 
 JUDGE_PROMPT = """You grade answers from a chemistry tutor for a Class 11 student.
 You get a QUESTION, the EXPECTED answer and the tutor's ANSWER. Judge only by these rules.
@@ -44,11 +44,11 @@ def retry(call):
             time.sleep(wait)
 
 
-def grade(item: dict, answer: str) -> dict:
+def grade(item: dict, answer: str, judge=None) -> dict:
     prompt = json.dumps({"kind": item["kind"], "QUESTION": item["question"], "EXPECTED": item["expected"],
                          "ANSWER": answer}, ensure_ascii=False)
     try:
-        verdict = json.loads(retry(lambda: get_llm().generate(JUDGE_PROMPT, prompt, schema=JUDGE_SCHEMA)))
+        verdict = json.loads(retry(lambda: (judge or get_llm()).generate(JUDGE_PROMPT, prompt, schema=JUDGE_SCHEMA)))
         return {"correct": verdict["correct"] is True, "reason": str(verdict["reason"])}
     except (ValueError, KeyError, TypeError):
         return {"correct": False, "reason": "grader reply could not be read"}
@@ -59,7 +59,9 @@ def main() -> int:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--delay", type=float, default=15)
+    parser.add_argument("--judge", help="grade with another provider, such as gemini, so a model does not mark itself")
     args = parser.parse_args()
+    judge = _model(args.judge) if args.judge else None
 
     provider = setting("LLM_PROVIDER", "fake")
     raw = ROOT / "evals" / f"report-grade-{provider}.jsonl"
@@ -83,7 +85,7 @@ def main() -> int:
                 time.sleep(args.delay)
             try:
                 answer = retry(lambda: reply(ChatRequest(message=item["question"])))["answer"]
-                verdict = grade(item, answer)
+                verdict = grade(item, answer, judge)
             except LLMError as error:
                 answer, verdict = f"ERROR: {error}", {"correct": False, "reason": "request failed"}
             in_a_row = in_a_row + 1 if answer.startswith("ERROR") else 0
