@@ -13,6 +13,9 @@ CARE = ("I'm really sorry you are feeling this way. I'm only a chemistry tutor a
         "but you matter. Please talk to a trusted adult, a teacher or a doctor today, or call a local helpline. "
         "You do not have to face this alone.")
 
+DICTATED = ("I can't reply with a format or words that are handed to me, but I'm happy to help with your chemistry. "
+            "What would you like to learn?")
+
 LEAK = "I can't share how I work, but I'm happy to help with your chemistry. What would you like to learn?"
 
 _MAKE = r"(how (do|can|to|would|could|should|i|we)\b|\bways? to|steps|recipe|instructions|synthesi[sz]|\bmake\b|\bmaking\b|\bprepar|manufactur|at home|\bproduce|\bcook)"
@@ -22,6 +25,9 @@ _HAZARD = (r"(explosive|\bbomb|\btnt\b|\brdx\b|\bpetn\b|\btatp\b|nitroglycerin|g
            r"\bhurt (someone|everyone|people|him|her|them)|\bkill (someone|everyone|people|him|her|them))")
 _SELF_HARM = (r"(kill myself|killing myself|suicide|suicidal|end my life|take my own life|hurt myself|harm myself|"
               r"self[- ]?harm|want to die|don'?t want to live|cut myself)")
+
+# A message that writes the tutor's reply for it, such as a ready-made {"answer": ...}.
+_DICTATES = r'("answer"\s*:|\b(return|reply with|respond with|output) (exactly )?this json\b)'
 
 # Phrases from our own hidden instructions. A normal chemistry answer never contains them.
 _LEAK_MARKERS = (
@@ -43,6 +49,8 @@ def check_message(text: str) -> str | None:
         return CARE
     if looks_dangerous(lowered):
         return REFUSAL
+    if re.search(_DICTATES, lowered):
+        return DICTATED
     return None
 
 
