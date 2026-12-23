@@ -89,3 +89,15 @@ def test_golden_questions():
         if item["kind"] in {"fact", "calc"}:
             # Every answer must be checkable against the lesson text it comes from.
             assert item.get("evidence", "").lower() in lessons[item["lesson_id"]].lower(), item["question"]
+
+
+def test_committed_index_matches_lessons():
+    """The deployed image ships data/index.json. If lessons changed and it was not rebuilt, fail here."""
+    import json
+    from pathlib import Path
+    from app.chunks import build_chunks
+
+    path = Path(__file__).resolve().parent.parent / "data" / "index.json"
+    assert path.exists(), "run: python -m app.ingest"
+    index = json.loads(path.read_text(encoding="utf-8"))
+    assert {c["hash"] for c in index["chunks"]} == {c["hash"] for c in build_chunks()}, "lessons changed: run python -m app.ingest and commit data/index.json"

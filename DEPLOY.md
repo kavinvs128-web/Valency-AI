@@ -71,7 +71,7 @@ students see "The AI tutor is very busy right now. Please try again in a minute.
 
 1. Push this repo to GitHub. In Render choose **New > Blueprint** (it reads `render.yaml`) or **New > Web Service**, runtime **Docker**.
 2. In the service's **Environment** tab fill in the values marked `sync: false`: `GEMINI_API_KEY`, `GROQ_API_KEY`, and `AI_SERVICE_KEY` (the same string as `VALENCY_AI_KEY` on the website backend).
-3. The build creates the search index (about 700 embedding calls to Gemini), so it needs `GEMINI_API_KEY` and takes a few minutes. If the build stops with a 429 error, wait a few minutes and redeploy.
+3. The search index (`data/index.json`) is committed in the repo and copied into the image, so the build needs no Gemini calls. After you change any lesson, run `python -m app.ingest` on your computer and commit the new `data/index.json`; until you do, the service answers "search index out of date".
 4. On the **website backend** service set `VALENCY_AI_URL=https://<this service>.onrender.com` and `VALENCY_AI_KEY`.
 5. Use a paid instance (Starter or above). The free plan sleeps after 15 minutes idle, so the first student waits longer than the website's 60 s limit, and the usage counters in memory reset each time it sleeps or restarts.
 6. Check `https://<this service>.onrender.com/health`, then ask a question from a lesson page.
