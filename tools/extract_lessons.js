@@ -24,6 +24,13 @@ const PAGES = {
   // This lesson's text is split into "stations", so those files are read as page text too.
   organic: ["OrganicChemistryLesson.jsx", "Fundamentals of Organic Chemistry", ["data/organicData.js"],
     [1, 2, 3, 4, 5, 6, 7].map((n) => `components/organic/stations/station${n}.jsx`)],
+  reactions: ["OrganicReactionsLesson.jsx", "Basic Concepts of Organic Reactions", ["data/reactionsData.js"],
+    [1, 2, 3, 4, 5, 6, 7].map((n) => `components/reactions/stations/station${n}.jsx`)],
+  hydrocarbons: ["HydrocarbonsLesson.jsx", "Hydrocarbons", ["data/hydrocarbonsData.js"],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `components/hydrocarbons/stations/station${n}.jsx`)],
+  haloalkanes: ["HaloalkanesLesson.jsx", "Haloalkanes and Haloarenes", ["data/haloalkanesData.js"],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `components/haloalkanes/stations/station${n}.jsx`)],
+  environment: ["EnvironmentalLesson.jsx", "Environmental Chemistry", ["data/environmentData.js"]],
 };
 // Navigation, styling, widget settings and career material are not chemistry lesson text.
 const SKIP_DATA = /nav|career|higherEd|jobs|global|_META$|^SYM$|^FILL$|PRESETS|SYMBOLS|^NAMES$|SUP_MAP|LETTERS|HERO|SHELF|^chain$|^cls$|^skills$|^TREND_SETS$|^NEWLANDS|^PULL|^TREND_PROPS$/i;

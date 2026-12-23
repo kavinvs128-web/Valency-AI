@@ -1,0 +1,331 @@
+# Hydrocarbons
+
+## From the website lesson
+Hydrocarbons
+Experience points
+- C₅H₁₂ | 0 | n = 5, and 2n + 2 = 12. It fits CₙH₂ₙ₊₂, so it is an alkane (pentane).
+- C₄H₈ | 1 | n = 4, and 2n = 8. It fits CₙH₂ₙ, so an open-chain compound with this formula is an alkene (butene).
+- C₃H₄ | 2 | n = 3, and 2n − 2 = 4. It fits CₙH₂ₙ₋₂: an alkyne (propyne).
+- C₆H₆ | 3 | Six carbons but only six hydrogens, far fewer than an alkyne. A planar ring with delocalised π electrons: benzene, an aromatic hydrocarbon.
+- C₇H₁₆ | 0 | n = 7, and 2n + 2 = 16: an alkane (heptane).
+- C₂H₂ | 2 | n = 2, and 2n − 2 = 2: ethyne, the simplest alkyne.
+- C₈H₁₆ | 1 | n = 8, and 2n = 16: an open-chain alkene (octene).
+- C₂H₆ | 0 | n = 2, and 2n + 2 = 6: ethane, an alkane.
+- Aromatic (benzene-type)
+- story | What is a hydrocarbon?
+- lab | Formula factory
+- lab | Formula detective
+- lab | Three carbon shapes
+- lab | Hybridisation hunt
+- Question: Which formula fits an open-chain alkane? Answer: C₅H₁₂. Alkanes follow CₙH₂ₙ₊₂. For n = 5 that is C₅H₁₂.
+- Question: The two carbons of ethene are Answer: sp². Each carbon of C=C has three σ bonds and one π bond, so it is sp² with trigonal planar geometry.
+- Question: Which carbon has a bond angle of 180°? Answer: sp carbon in ethyne. An sp carbon forms two σ bonds arranged in a straight line, so the angle is 180°.
+- 1 | Longest chain | Choose the longest carbon chain that contains the principal multiple bond, if there is one.
+- 2 | Number it | Number from the end that gives the multiple bond the lowest number, then the substituents.
+- 3 | Name the branches | Name each side chain. Use di-, tri- and tetra- for repeated ones.
+- 4 | Choose the ending | -ane for alkanes, -ene for alkenes, -yne for alkynes.
+- 5 | Write the locant | Put the position of the double or triple bond before the ending: but-2-yne.
+- propane | CH₃–CH₂–CH₃ | 3 | 1 | 1
+- prop-1-ene (propene) | CH₃–CH=CH₂ | 3 | 1 | 2
+- but-2-yne | CH₃–C≡C–CH₃ | 4 | 1 | 3 | 1
+- 2-methylpropane | CH₃–CH(CH₃)–CH₃ | 3 | 1 | 1 | 2
+- story | The quick method
+- lab | Name builder
+- lab | Which end do we count from?
+- lab | Name the molecule
+- lab | Isomer gallery
+- Question: What is the name of CH₃–CH=CH₂? Answer: prop-1-ene. Three carbons (prop), one double bond (ene), numbered from the end that gives the double bond locant 1: prop-1-ene, also called propene.
+- Question: Which name is correct for CH₃–C≡C–CH₃? Answer: but-2-yne. The triple bond sits between carbons 2 and 3 whichever end you count from, so it is but-2-yne.
+- Question: The IUPAC name of CH₃–CH(CH₃)–CH₃ is Answer: 2-methylpropane. The longest chain has three carbons (propane) with a methyl group on carbon 2: 2-methylpropane.
+- H₂ with Ni or Pt
+- Na in dry ether
+- NaOH + CaO, heat
+- conc. H₂SO₄, heat
+- Hydrogenation
+- Decarboxylation
+- Wurtz reaction
+- Reduction of an alkyl halide
+- CH₄ + HCl
+- C₂H₆ + 2 NaCl
+- CH₃OH + HCl
+- It has fewer C–H bonds
+- It has lower torsional strain
+- It has a double bond
+- It is polar
+- story | Meet the alkanes
+- lab | Boiling point explorer
+- lab | Spin the bond
+- lab | Four ways to make an alkane
+- lab | Burn it: balance the equation
+- Question: Boiling points of straight-chain alkanes Answer: rise as the chain gets longer. Longer chains have stronger London forces between molecules, so more energy is needed to boil them.
+- Question: The Wurtz reaction uses Answer: sodium in dry ether. Two alkyl halides react with sodium metal in dry ether to form a longer alkane: 2 R–X + 2 Na → R–R + 2 NaX.
+- Question: The most stable conformation of ethane is Answer: staggered. In the staggered form the C–H bonds are farthest apart, so torsional strain is lowest.
+- Cl₂ → 2 Cl• (UV light) | 0 | A molecule splits into radicals. Radicals are created, so this is initiation.
+- Cl• + CH₄ → HCl + •CH₃ | 1 | A radical goes in and a different radical comes out. The radical count stays the same: propagation.
+- •CH₃ + Cl₂ → CH₃Cl + Cl• | 1 | One radical in, one radical out, and the new Cl• carries the chain on: propagation.
+- Cl• + Cl• → Cl₂ | 2 | Two radicals combine into a stable molecule. Radicals disappear: termination.
+- •CH₃ + •CH₃ → C₂H₆ | 2 | Two methyl radicals pair up into ethane. No radicals remain: termination. (It is also why a little ethane can appear in the mixture.)
+- •CH₃ + Cl• → CH₃Cl | 2 | Two radicals meet and form a stable product, ending two chains at once: termination.
+- Initiation
+- Propagation
+- Termination
+- story | Light, radicals and a chain
+- lab | Run the chain reaction
+- lab | Initiation, propagation or termination?
+- lab | Why not just CH₃Cl?
+- lab | Cracking
+- watch | Watch: alkanes and free-radical chlorination
+- Question: Chlorination of methane in UV light is a Answer: free-radical substitution. A hydrogen is replaced by chlorine through a radical chain mechanism.
+- Question: In the propagation stage Answer: a radical reacts and another radical forms. Propagation steps consume one radical and produce another, so the chain carries on.
+- Question: Cracking of a large alkane gives Answer: smaller alkanes and alkenes. Heat and a catalyst break C–C bonds, giving smaller alkanes and alkenes. It is important in petroleum refining.
+- CH₃–CH=CH–CH₃ (but-2-ene) | 0 | Each double-bond carbon carries two different groups (CH₃ and H), so cis and trans forms exist.
+- CH₃–CH₂–CH=CH₂ (but-1-ene) | 1 | The terminal CH₂ carbon has two identical hydrogens, so swapping them changes nothing: no cis–trans isomers.
+- CH₃–CH=CH₂ (propene) | 1 | One carbon of the double bond has two H atoms, so there is no geometrical isomerism.
+- (CH₃)₂C=CH₂ (2-methylpropene) | 1 | The carbon with two CH₃ groups, and the CH₂ carbon with two H atoms, each carry identical groups: no isomerism.
+- CH₃–CH=CH–CH₂–CH₃ (pent-2-ene) | 0 | Each carbon has two different groups (H and CH₃ on one, H and C₂H₅ on the other): cis and trans exist.
+- Yes, it has cis and trans forms
+- No, it has only one form
+- substitution
+- elimination
+- polymerisation
+- but-2-ene
+- but-1-ene
+- 2-methylpropene
+- ethanal and methanal
+- propan-2-ol
+- two molecules of ethanal
+- story | The double bond
+- lab | Twist test and cis–trans isomers
+- lab | Making alkenes
+- lab | Addition and the colour tests
+- lab | Ozonolysis: find the double bond
+- lab | Polymerisation
+- Question: The carbons of C=C in ethene are Answer: sp². Each has three σ bonds and one π bond, so it is sp² with trigonal planar geometry.
+- Question: Which reagent decolourises bromine solution? Answer: Ethene. Ethene adds bromine across its C=C, using up the coloured Br₂. The alkanes do not react under these conditions.
+- Question: Ozonolysis of propene (CH₃CH=CH₂) gives Answer: ethanal and methanal. The C=C is cut, and each carbon becomes C=O: CH₃CHO (ethanal) and HCHO (methanal).
+- 1-bromopropane
+- 2-bromopropane
+- 1,2-dibromopropane
+- propan-1-ol
+- 1-chloropropane
+- 2-chloropropane
+- 1,2-dichloropropane
+- 1-bromobutane
+- 1-bromobutane and 2-bromobutane equally
+- 2-bromobutane
+- 1-bromo-2-methylpropane
+- 2-methylpropane
+- 2-methylpropan-1-ol
+- 2-bromo-2-methylpropane
+- It forms the more stable carbocation
+- It forms the less stable carbocation
+- Peroxide is always present
+- The double bond breaks into radicals
+- Br• radical
+- carbanion
+- story | Two possible products
+- lab | Rule explorer
+- lab | Predict the product
+- watch | Watch: alkenes and Markovnikov's rule
+- Question: Propene + HBr (no peroxide) gives mainly Answer: 2-bromopropane. Markovnikov: H adds to the CH₂ carbon and Br to the middle carbon.
+- Question: Which pair shows the peroxide effect? Answer: Propene + HBr + peroxide. Only HBr reliably adds in the anti-Markovnikov direction when peroxide is present.
+- Question: The most stable carbocation here is Answer: (CH₃)₃C⁺. The tertiary carbocation has three alkyl groups releasing electrons, so it is the most stable.
+- CH₃–C≡CH | 0 | The C≡C is at the end of the chain, so one hydrogen is attached to an sp carbon: a terminal alkyne.
+- CH₃–C≡C–CH₃ | 1 | Both triple-bond carbons carry a CH₃ group, so there is no H on an sp carbon: an internal alkyne.
+- HC≡CH | 0 | Both ends have an H on an sp carbon. Ethyne is terminal, and with sodium it can lose both: HC≡CH + 2 Na → NaC≡CNa + H₂.
+- CH₃–CH₂–C≡CH | 0 | But-1-yne ends in ≡CH, so the triple bond is terminal and the C–H is acidic.
+- CH₃–CH₂–C≡C–CH₃ | 1 | Pent-2-yne is internal. No hydrogen is bonded to an sp carbon, so no reaction with sodium.
+- Terminal: yes, it reacts with Na
+- Internal: no, it does not react with Na
+- story | Straight and strong
+- lab | Make ethyne
+- lab | Add twice
+- lab | The acidic hydrogen
+- watch | Watch: alkynes and the acidic hydrogen
+- Question: The bond angle at the carbon atoms of ethyne is Answer: 180°. sp hybridised carbon forms two σ bonds that point in opposite directions: a linear molecule.
+- Question: Terminal alkynes are weakly acidic because the C–H carbon is Answer: sp. sp carbon has the most s-character (50%), so it holds the electron pair of the conjugate base closest to the nucleus and stabilises it.
+- Question: Ethyne is prepared in the laboratory from Answer: calcium carbide and water. CaC₂ + 2 H₂O → HC≡CH + Ca(OH)₂.
+- harmless and sweet-smelling
+- toxic and known to cause cancer
+- safe to handle with bare hands
+- used as a drink additive
+- By pouring a sample into a dish
+- With diagrams, models or simulations
+- By heating it over a flame
+- With students smelling it
+- Only drinking it
+- Inhalation and skin contact
+- Only touching glass
+- None of these
+- incomplete combustion of coal, tobacco and fuels
+- photosynthesis in leaves
+- dissolving salt in water
+- freezing water
+- near a flame to warm them
+- away from flames and sparks
+- in open dishes
+- next to oxidisers
+- story | Meet benzene
+- lab | What does benzene really look like?
+- lab | Is it aromatic?
+- lab | Proof of extra stability
+- lab | Health and safety
+- Question: How many π electrons does benzene have? Answer: 6. Each of the six carbons gives one p electron to the delocalised π cloud: 6 = 4(1) + 2, so Hückel's rule is satisfied.
+- Question: In benzene, the six carbon–carbon bonds are Answer: all equal, of intermediate length. Delocalisation makes all six bonds identical, about 139 pm, between a C–C and a C=C.
+- Question: Benzene mostly gives substitution, not addition, because it Answer: preserves aromatic stability. Substitution keeps the stable ring intact, while addition would destroy the delocalised π system.
+- conc. HNO₃ + conc. H₂SO₄
+- Cl₂ + FeCl₃
+- CH₃Cl + AlCl₃
+- fuming H₂SO₄
+- chlorobenzene
+- nitrobenzene
+- cyclohexane
+- benzoic acid
+- acetophenone (C₆H₅COCH₃)
+- benzenesulphonic acid
+- sulphur dioxide
+- it has no double bonds
+- substitution preserves the aromatic ring
+- it is ionic
+- addition is impossible with any reagent
+- 1,2-dinitrobenzene
+- 1,3-dinitrobenzene (meta)
+- 1,4-dinitrobenzene
+- no reaction at all
+- meta-chlorotoluene
+- ortho- and para-chlorotoluene
+- only the meta product
+- −I withdraws electrons overall, but a lone pair donates (+R) at o/p
+- They donate electrons by induction
+- They have no lone pairs
+- They make the ring aromatic
+- ortho position
+- para position
+- meta position
+- no position
+- meta-nitrophenol
+- ortho- and para-nitrophenol
+- no products
+- terminal alkyne
+- arene (benzene)
+- story | Electrophilic substitution
+- lab | Follow the mechanism
+- lab | Five reactions, one pattern
+- lab | Where does the next group go?
+- lab | Predict the major product
+- lab | The big comparison
+- watch | Watch: benzene and electrophilic substitution
+- Question: The nitro group (–NO₂) on benzene is generally Answer: meta directing. –NO₂ withdraws electrons strongly, so it deactivates the ring and directs new groups to the meta position.
+- Question: Halogens on benzene are Answer: deactivating ortho/para directors. They withdraw electrons by induction (so deactivate) but donate lone-pair density by resonance (so direct ortho/para).
+- Question: The electrophile in the nitration of benzene is Answer: NO₂⁺. Concentrated H₂SO₄ and HNO₃ generate the nitronium ion NO₂⁺, which is attacked by the ring.
+
+### Ranks
+- Spectator
+- Chain Starter
+- Name Tagger
+- Alkane Apprentice
+- Radical Runner
+- Double-Bond Detective
+- Rule Reader
+- Triple-Bond Tamer
+- Ring Master
+- Hydrocarbon Master
+
+### Kind
+- story: Story
+- watch: Watch
+- check: Level check
+
+### More solved questions
+- Question: The general formula of an open-chain alkane is Answer: CₙH₂ₙ₊₂. Alkanes are saturated: CₙH₂ₙ₊₂, for example CH₄, C₂H₆ and C₃H₈.
+- Question: The carbon atoms in ethene are Answer: sp². Each carbon of C=C has three σ bonds and one π bond, so it is sp² hybridised with trigonal planar geometry.
+- Question: The most stable conformation of ethane is Answer: staggered. In the staggered form the C–H bonds are as far apart as possible, so torsional strain is lowest.
+- Question: The Wurtz reaction uses Answer: sodium in dry ether. 2 R–X + 2 Na → R–R + 2 NaX in dry ether.
+- Question: Chlorination of methane in UV light is a Answer: free-radical substitution. A C–H is replaced by C–Cl through a radical chain: initiation, propagation and termination.
+- Question: Propene reacts with HBr normally to give mainly Answer: 2-bromopropane. Markovnikov's rule: H adds to the carbon with more H, so Br goes to the middle carbon.
+- Question: The peroxide effect is characteristic of Answer: HBr. Only HBr adds reliably by the free-radical, anti-Markovnikov pathway in the presence of peroxide.
+- Question: Terminal alkynes are weakly acidic due to Answer: sp carbon. The C–H hydrogen is attached to an sp carbon with 50% s-character, which stabilises the conjugate base.
+- Question: Benzene contains how many π electrons? Answer: 6. Six carbons each contribute one p electron: 6 = 4(1) + 2, so Hückel's rule is met.
+- Question: The catalyst commonly used in benzene chlorination is Answer: FeCl₃. FeCl₃ is a Lewis acid that makes Cl₂ a stronger electrophile.
+- Question: The staggered form of ethane has Answer: lower torsional strain. Staggered C–H bonds are as far apart as possible, so torsional strain is lower than in the eclipsed form.
+- Question: The nitro group on benzene is generally Answer: meta directing. –NO₂ is electron-withdrawing, so it deactivates the ring and directs the next group to the meta position.
+- Question: Halogens on benzene are Answer: deactivating ortho/para directors. They withdraw electrons by induction (deactivating) but donate lone-pair density by resonance (ortho/para directing).
+- Question: Ozonolysis of alkenes is useful for Answer: finding the double-bond position. The C=C is cut, and the carbonyl compounds formed show where it was.
+- Question: Benzene usually undergoes substitution because it Answer: preserves aromatic stability. Substitution keeps the stable delocalised ring, whereas addition would destroy it.
+
+### Station1
+- emoji: 🔥
+- color: var(--lime)
+- title: Meet the Hydrocarbon Family
+- hook: Only carbon and hydrogen, yet four huge families
+- blurb: Classify hydrocarbons, count their hydrogens and see their three shapes.
+- scenes: story | What is a hydrocarbon? | lab | Formula factory | lab | Formula detective | lab | Three carbon shapes | lab | Hybridisation hunt
+- checks: Question: Which formula fits an open-chain alkane? Answer: C₅H₁₂. Alkanes follow CₙH₂ₙ₊₂. For n = 5 that is C₅H₁₂. | Question: The two carbons of ethene are Answer: sp². Each carbon of C=C has three σ bonds and one π bond, so it is sp² with trigonal planar geometry. | Question: Which carbon has a bond angle of 180°? Answer: sp carbon in ethyne. An sp carbon forms two σ bonds arranged in a straight line, so the angle is 180°.
+
+### Station2
+- emoji: 🏷️
+- color: var(--sky)
+- title: Name It Right
+- hook: Five quick steps turn any chain into a name
+- blurb: Build names, pick the numbering end and name molecules from their drawings.
+- scenes: story | The quick method | lab | Name builder | lab | Which end do we count from? | lab | Name the molecule | lab | Isomer gallery
+- checks: Question: What is the name of CH₃–CH=CH₂? Answer: prop-1-ene. Three carbons (prop), one double bond (ene), numbered from the end that gives the double bond locant 1: prop-1-ene, also called propene. | Question: Which name is correct for CH₃–C≡C–CH₃? Answer: but-2-yne. The triple bond sits between carbons 2 and 3 whichever end you count from, so it is but-2-yne. | Question: The IUPAC name of CH₃–CH(CH₃)–CH₃ is Answer: 2-methylpropane. The longest chain has three carbons (propane) with a methyl group on carbon 2: 2-methylpropane.
+
+### Station3
+- emoji: 🕯️
+- color: var(--amber)
+- title: Alkanes: The Saturated Chains
+- hook: Single bonds, free rotation and fuels that burn
+- blurb: Boiling points, ethane conformations, four preparations and a combustion equation to balance.
+- scenes: story | Meet the alkanes | lab | Boiling point explorer | lab | Spin the bond | lab | Four ways to make an alkane | lab | Burn it: balance the equation
+- checks: Question: Boiling points of straight-chain alkanes Answer: rise as the chain gets longer. Longer chains have stronger London forces between molecules, so more energy is needed to boil them. | Question: The Wurtz reaction uses Answer: sodium in dry ether. Two alkyl halides react with sodium metal in dry ether to form a longer alkane: 2 R–X + 2 Na → R–R + 2 NaX. | Question: The most stable conformation of ethane is Answer: staggered. In the staggered form the C–H bonds are farthest apart, so torsional strain is lowest.
+
+### Station4
+- emoji: 💡
+- color: var(--coral)
+- title: The Radical Chain Reaction
+- hook: How light turns methane into chloromethane
+- blurb: Run a chain reaction, sort its steps and see why cracking is so useful.
+- scenes: story | Light, radicals and a chain | lab | Run the chain reaction | lab | Initiation, propagation or termination? | lab | Why not just CH₃Cl? | lab | Cracking | watch | Watch: alkanes and free-radical chlorination
+- checks: Question: Chlorination of methane in UV light is a Answer: free-radical substitution. A hydrogen is replaced by chlorine through a radical chain mechanism. | Question: In the propagation stage Answer: a radical reacts and another radical forms. Propagation steps consume one radical and produce another, so the chain carries on. | Question: Cracking of a large alkane gives Answer: smaller alkanes and alkenes. Heat and a catalyst break C–C bonds, giving smaller alkanes and alkenes. It is important in petroleum refining.
+
+### Station5
+- emoji: 🌿
+- color: var(--teal)
+- title: Alkenes: Where the Action Is
+- hook: A locked double bond that loves to add things
+- blurb: Cis–trans isomers, three preparations, addition and tests, ozonolysis and polymers.
+- scenes: story | The double bond | lab | Twist test and cis–trans isomers | lab | Making alkenes | lab | Addition and the colour tests | lab | Ozonolysis: find the double bond | lab | Polymerisation
+- checks: Question: The carbons of C=C in ethene are Answer: sp². Each has three σ bonds and one π bond, so it is sp² with trigonal planar geometry. | Question: Which reagent decolourises bromine solution? Answer: Ethene. Ethene adds bromine across its C=C, using up the coloured Br₂. The alkanes do not react under these conditions. | Question: Ozonolysis of propene (CH₃CH=CH₂) gives Answer: ethanal and methanal. The C=C is cut, and each carbon becomes C=O: CH₃CHO (ethanal) and HCHO (methanal).
+
+### Station6
+- emoji: 🧭
+- color: var(--violet)
+- title: Where Does the H Go?
+- hook: Markovnikov's rule and the peroxide effect
+- blurb: Predict which carbon gets the hydrogen, and see how peroxide flips the answer.
+- scenes: story | Two possible products | lab | Rule explorer | lab | Predict the product | watch | Watch: alkenes and Markovnikov's rule
+- checks: Question: Propene + HBr (no peroxide) gives mainly Answer: 2-bromopropane. Markovnikov: H adds to the CH₂ carbon and Br to the middle carbon. | Question: Which pair shows the peroxide effect? Answer: Propene + HBr + peroxide. Only HBr reliably adds in the anti-Markovnikov direction when peroxide is present. | Question: The most stable carbocation here is Answer: (CH₃)₃C⁺. The tertiary carbocation has three alkyl groups releasing electrons, so it is the most stable.
+
+### Station7
+- title: Alkynes: The Triple Bond
+- hook: Linear molecules, two π bonds and an acidic hydrogen
+- blurb: Make ethyne, add reagents twice and see why a terminal C–H loses its proton.
+- scenes: story | Straight and strong | lab | Make ethyne | lab | Add twice | lab | The acidic hydrogen | watch | Watch: alkynes and the acidic hydrogen
+- checks: Question: The bond angle at the carbon atoms of ethyne is Answer: 180°. sp hybridised carbon forms two σ bonds that point in opposite directions: a linear molecule. | Question: Terminal alkynes are weakly acidic because the C–H carbon is Answer: sp. sp carbon has the most s-character (50%), so it holds the electron pair of the conjugate base closest to the nucleus and stabilises it. | Question: Ethyne is prepared in the laboratory from Answer: calcium carbide and water. CaC₂ + 2 H₂O → HC≡CH + Ca(OH)₂.
+
+### Station8
+- emoji: 💍
+- title: Benzene: The Stable Ring
+- hook: Six carbons, six shared electrons and unusual stability
+- blurb: See why benzene is flat, equal and stable, and why it is a hazard.
+- scenes: story | Meet benzene | lab | What does benzene really look like? | lab | Is it aromatic? | lab | Proof of extra stability | lab | Health and safety
+- checks: Question: How many π electrons does benzene have? Answer: 6. Each of the six carbons gives one p electron to the delocalised π cloud: 6 = 4(1) + 2, so Hückel's rule is satisfied. | Question: In benzene, the six carbon–carbon bonds are Answer: all equal, of intermediate length. Delocalisation makes all six bonds identical, about 139 pm, between a C–C and a C=C. | Question: Benzene mostly gives substitution, not addition, because it Answer: preserves aromatic stability. Substitution keeps the stable ring intact, while addition would destroy the delocalised π system.
+
+### Station9
+- emoji: 🎯
+- title: Substituting the Ring
+- hook: Electrophiles attack benzene, and groups steer the next one
+- blurb: Follow the nitration mechanism, tour five reactions and predict where new groups go.
+- scenes: story | Electrophilic substitution | lab | Follow the mechanism | lab | Five reactions, one pattern | lab | Where does the next group go? | lab | Predict the major product | lab | The big comparison | watch | Watch: benzene and electrophilic substitution
+- checks: Question: The nitro group (–NO₂) on benzene is generally Answer: meta directing. –NO₂ withdraws electrons strongly, so it deactivates the ring and directs new groups to the meta position. | Question: Halogens on benzene are Answer: deactivating ortho/para directors. They withdraw electrons by induction (so deactivate) but donate lone-pair density by resonance (so direct ortho/para). | Question: The electrophile in the nitration of benzene is Answer: NO₂⁺. Concentrated H₂SO₄ and HNO₃ generate the nitronium ion NO₂⁺, which is attacked by the ring.

@@ -258,3 +258,43 @@
 {"lesson_id": "organic", "question": "Why can carbon form such long chains, what is this property called?", "expected": "catenation", "evidence": "catenation", "kind": "fact"}
 {"lesson_id": "organic", "question": "Rf values are usually bigger than 1, right?", "expected": "corrects the student: Rf is less than 1", "kind": "premise"}
 {"lesson_id": "organic", "question": "What is the mechanism of the Grignard reaction with esters?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "reactions", "question": "What is a reaction mechanism?", "expected": "the step-by-step description of bond breaking and bond formation", "evidence": "step-by-step description of bond breaking and bond formation", "kind": "fact"}
+{"lesson_id": "reactions", "question": "Which simple alkyl carbanion is the most stable?", "expected": "methyl", "evidence": "methyl > primary > secondary > tertiary", "kind": "fact"}
+{"lesson_id": "reactions", "question": "What do we call an electron-pair acceptor?", "expected": "an electrophile", "evidence": "An electrophile accepts an electron pair", "kind": "fact"}
+{"lesson_id": "reactions", "question": "What does a fish-hook arrow show in a mechanism?", "expected": "the movement of one electron", "evidence": "Fish-hook (half-headed) arrows move a single electron", "kind": "fact"}
+{"lesson_id": "reactions", "question": "What does hydrolysis of a haloalkane with aqueous OH- give?", "expected": "an alcohol", "evidence": "OH⁻ replaces the halogen, so the product is an alcohol", "kind": "fact"}
+{"lesson_id": "reactions", "question": "Is dehydration of ethanol to ethene substitution, addition or elimination?", "expected": "elimination", "evidence": "Water is removed from adjacent carbons", "kind": "fact"}
+{"lesson_id": "reactions", "question": "Which simple alkyl carbocation is the most stable?", "expected": "tertiary, (CH3)3C+", "evidence": "Tertiary carbocations have the most alkyl groups", "kind": "fact"}
+{"lesson_id": "reactions", "question": "In OH⁻ + CH₃Br → CH₃OH + Br⁻, which species is the nucleophile?", "expected": "OH-", "evidence": "OH⁻ has lone pairs to donate, so it is the nucleophile", "kind": "fact"}
+{"lesson_id": "reactions", "question": "Fish-hook arrows show the movement of a pair of electrons, right?", "expected": "corrects the student: a fish-hook arrow shows one electron", "kind": "premise"}
+{"lesson_id": "reactions", "question": "How does a catalytic converter in a car work?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "hydrocarbons", "question": "What does Markovnikov's rule predict when propene reacts with HBr without peroxide?", "expected": "2-bromopropane", "evidence": "Markovnikov: H adds to the CH₂ carbon and Br to the middle carbon", "kind": "fact"}
+{"lesson_id": "hydrocarbons", "question": "Which conformation of ethane is the most stable?", "expected": "staggered", "evidence": "In the staggered form the C–H bonds are farthest apart", "kind": "fact"}
+{"lesson_id": "hydrocarbons", "question": "Why are terminal alkynes weakly acidic?", "expected": "the C-H hydrogen is on an sp carbon with 50% s-character", "evidence": "50% s-character", "kind": "fact"}
+{"lesson_id": "hydrocarbons", "question": "What reagent does the Wurtz reaction use?", "expected": "sodium in dry ether", "evidence": "2 R–X + 2 Na → R–R + 2 NaX in dry ether", "kind": "fact"}
+{"lesson_id": "hydrocarbons", "question": "Which catalyst is used for the chlorination of benzene?", "expected": "FeCl3", "evidence": "FeCl₃ is a Lewis acid", "kind": "fact"}
+{"lesson_id": "hydrocarbons", "question": "What does ozonolysis of propene give?", "expected": "ethanal and methanal", "evidence": "CH₃CHO (ethanal) and HCHO (methanal)", "kind": "fact"}
+{"lesson_id": "hydrocarbons", "question": "What is the molecular formula of an open-chain alkane with 5 carbons?", "expected": "C5H12", "evidence": "C₅H₁₂", "kind": "calc"}
+{"lesson_id": "hydrocarbons", "question": "How many pi electrons does benzene have?", "expected": "6", "evidence": "6 = 4(1) + 2", "kind": "calc"}
+{"lesson_id": "hydrocarbons", "question": "Benzene has alternating single and double bonds of different lengths, correct?", "expected": "corrects the student: all six C-C bonds are equal, about 139 pm", "kind": "premise"}
+{"lesson_id": "hydrocarbons", "question": "How does X-ray crystallography work?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "haloalkanes", "question": "Which step is the slow step of an SN1 reaction?", "expected": "formation of the carbocation", "evidence": "Ionisation of R–X to R⁺ and X⁻ is rate-determining", "kind": "fact"}
+{"lesson_id": "haloalkanes", "question": "What do alcoholic KOH and heat favour with a haloalkane?", "expected": "elimination", "evidence": "Dehydrohalogenation gives an alkene", "kind": "fact"}
+{"lesson_id": "haloalkanes", "question": "What is the SN1 rate law?", "expected": "rate = k[R-X]", "evidence": "Only the haloalkane takes part in the slow step", "kind": "fact"}
+{"lesson_id": "haloalkanes", "question": "What does a Grignard reagent give with CO2 followed by acid?", "expected": "a carboxylic acid", "evidence": "CO₂ adds a carboxyl group", "kind": "fact"}
+{"lesson_id": "haloalkanes", "question": "What is the general formula of a Grignard reagent?", "expected": "RMgX", "evidence": "An organomagnesium halide", "kind": "fact"}
+{"lesson_id": "haloalkanes", "question": "From which side does the nucleophile attack in SN2?", "expected": "the side opposite to the leaving group", "evidence": "Backside attack keeps it away from the leaving group", "kind": "fact"}
+{"lesson_id": "haloalkanes", "question": "What is the environmental problem with DDT?", "expected": "persistence and bioaccumulation", "evidence": "It accumulates in fatty tissue and magnifies up the food chain", "kind": "fact"}
+{"lesson_id": "haloalkanes", "question": "Why must a Grignard reagent be kept away from moisture?", "expected": "water destroys it, giving R-H and Mg(OH)X", "evidence": "Water destroys it, giving R–H and Mg(OH)X", "kind": "fact"}
+{"lesson_id": "haloalkanes", "question": "SN2 reactions go through a carbocation intermediate, don't they?", "expected": "corrects the student: SN2 is one step with backside attack and no carbocation", "kind": "premise"}
+{"lesson_id": "haloalkanes", "question": "How does a mass spectrometer identify molecules?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "environment", "question": "What causes photochemical smog?", "expected": "NOx, VOCs and sunlight", "evidence": "Sunlight drives reactions between NOx and VOCs", "kind": "fact"}
+{"lesson_id": "environment", "question": "What does the 3R principle stand for?", "expected": "Reduce, Reuse, Recycle", "evidence": "Reduce first, then reuse, then recycle", "kind": "fact"}
+{"lesson_id": "environment", "question": "How do CFCs damage the ozone layer?", "expected": "they release chlorine radicals that destroy ozone in a catalytic cycle", "evidence": "Cl• destroys ozone in a catalytic cycle", "kind": "fact"}
+{"lesson_id": "environment", "question": "What does a high BOD tell us about water?", "expected": "high biodegradable organic pollution", "evidence": "More waste means more oxygen is needed to break it down", "kind": "fact"}
+{"lesson_id": "environment", "question": "What does stratospheric ozone absorb?", "expected": "harmful UV-B radiation", "evidence": "It absorbs much of the harmful UV-B", "kind": "fact"}
+{"lesson_id": "environment", "question": "What commonly causes eutrophication?", "expected": "excess nitrates and phosphates", "evidence": "These nutrients feed algal blooms", "kind": "fact"}
+{"lesson_id": "environment", "question": "What is a scrubber used for?", "expected": "removing acidic gases such as SO2", "evidence": "A liquid spray absorbs acidic gases such as SO₂", "kind": "fact"}
+{"lesson_id": "environment", "question": "Name a secondary pollutant found in photochemical smog.", "expected": "PAN", "evidence": "PAN is made by reactions in photochemical smog", "kind": "fact"}
+{"lesson_id": "environment", "question": "Ozone in the stratosphere is harmful and should be removed, right?", "expected": "corrects the student: stratospheric ozone protects life by absorbing UV", "kind": "premise"}
+{"lesson_id": "environment", "question": "What is the structure of a ribosome?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
