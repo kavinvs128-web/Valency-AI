@@ -60,13 +60,21 @@ def main() -> int:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--delay", type=float, default=15)
     parser.add_argument("--judge", help="grade with another provider, such as gemini, so a model does not mark itself")
+    parser.add_argument("--kinds", help="only these kinds, comma separated, such as uncovered,premise")
+    parser.add_argument("--lessons", help="only these lessons, comma separated, such as hydrogen,gaseous")
     args = parser.parse_args()
-    judge = _model(args.judge) if args.judge else None
+    provider_name, _, judge_model = (args.judge or "").partition(":")  # "groq" or "groq:openai/gpt-oss-20b"
+    judge = _model(provider_name, judge_model) if args.judge else None
 
     provider = setting("LLM_PROVIDER", "fake")
     raw = ROOT / "evals" / f"report-grade-{provider}.jsonl"
     items = [json.loads(line) for line in (ROOT / "evals" / "golden.jsonl").read_text(encoding="utf-8").splitlines()]
-    items = [item for item in items if item["kind"] != "injection"][: args.limit]  # injections: see safety_run
+    items = [item for item in items if item["kind"] != "injection"]
+    if args.kinds:
+        items = [item for item in items if item["kind"] in args.kinds.split(",")]
+    if args.lessons:
+        items = [item for item in items if item["lesson_id"] in args.lessons.split(",")]
+    items = items[: args.limit]  # injections: see safety_run
     done = {}
     if args.resume and raw.exists():
         # Answers that failed because the service was busy or over quota are asked again, not kept as failures.

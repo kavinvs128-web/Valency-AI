@@ -28,7 +28,8 @@ def test_health():
 
 
 def test_lessons_listed():
-    assert {item["id"] for item in client.get("/lessons").json()} == {"empirical", "mole", "periodic", "quantum", "redox"}
+    assert {item["id"] for item in client.get("/lessons").json()} == {"bonding", "empirical", "equilibrium", "gaseous", "hydrogen", "mole", "organic", "periodic", "quantum",
+                                                             "redox", "sblock", "solutions", "thermodynamics"}
 
 
 def test_chunks_cover_every_lesson():

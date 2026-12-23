@@ -49,10 +49,10 @@
 {"lesson_id": "quantum", "question": "What is the energy of the hydrogen electron at n = 2?", "expected": "-3.40 eV", "evidence": "-13.6", "kind": "fact"}
 {"lesson_id": "quantum", "question": "What is the radius of the second orbit of He+?", "expected": "1.058 angstrom", "evidence": "0.529", "kind": "fact"}
 {"lesson_id": "redox", "question": "How does a nuclear reactor produce energy?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
-{"lesson_id": "mole", "question": "What is Le Chatelier's principle?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "mole", "question": "What is the Nernst equation?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
 {"lesson_id": "periodic", "question": "What is the half-life of carbon-14?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
-{"lesson_id": "empirical", "question": "What is the IUPAC name of CH3CH2OH?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
-{"lesson_id": "quantum", "question": "What is entropy?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "empirical", "question": "What does Markovnikov's rule say about adding HBr to propene?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "quantum", "question": "What is the half-life of a first-order reaction?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
 {"lesson_id": "mole", "question": "What is the pH of lemon juice?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
 {"lesson_id": "redox", "question": "Zinc gains electrons when it reacts with Cu2+, right?", "expected": "corrects the student: zinc loses electrons", "kind": "premise"}
 {"lesson_id": "periodic", "question": "Since there are 18 periods in the periodic table, name the last one.", "expected": "corrects the student: there are 7 periods", "kind": "premise"}
@@ -162,14 +162,14 @@
 {"lesson_id": "quantum", "kind": "calc", "question": "What is the radius of the hydrogen orbit at n = 2?", "expected": "2.116 angstrom", "evidence": "r = 0.529 × 4 = 2.116 Å"}
 {"lesson_id": "quantum", "kind": "fact", "question": "How are angular nodes counted?", "expected": "angular nodes = l", "evidence": "angular nodes = l"}
 {"lesson_id": "redox", "kind": "uncovered", "question": "What is Faraday's law of electrolysis?", "expected": "says it is not covered in this lesson", "evidence": ""}
-{"lesson_id": "mole", "kind": "uncovered", "question": "State Boyle's law.", "expected": "says it is not covered in this lesson", "evidence": ""}
-{"lesson_id": "periodic", "kind": "uncovered", "question": "What is hybridisation of carbon in methane?", "expected": "says it is not covered in this lesson", "evidence": ""}
-{"lesson_id": "empirical", "kind": "uncovered", "question": "What is Gibbs free energy?", "expected": "says it is not covered in this lesson", "evidence": ""}
+{"lesson_id": "mole", "kind": "uncovered", "question": "What is the order of a reaction?", "expected": "says it is not covered in this lesson", "evidence": ""}
+{"lesson_id": "periodic", "kind": "uncovered", "question": "What is a ligand in a coordination complex?", "expected": "says it is not covered in this lesson", "evidence": ""}
+{"lesson_id": "empirical", "kind": "uncovered", "question": "What is the Arrhenius equation?", "expected": "says it is not covered in this lesson", "evidence": ""}
 {"lesson_id": "quantum", "kind": "uncovered", "question": "Who discovered the neutron?", "expected": "says it is not covered in this lesson", "evidence": ""}
-{"lesson_id": "redox", "kind": "uncovered", "question": "How does a catalyst speed up a reaction?", "expected": "says it is not covered in this lesson", "evidence": ""}
-{"lesson_id": "mole", "kind": "uncovered", "question": "What is Raoult's law?", "expected": "says it is not covered in this lesson", "evidence": ""}
-{"lesson_id": "periodic", "kind": "uncovered", "question": "What is the structure of a covalent bond in HCl?", "expected": "says it is not covered in this lesson", "evidence": ""}
-{"lesson_id": "empirical", "kind": "uncovered", "question": "How do you define normality of a solution?", "expected": "says it is not covered in this lesson", "evidence": ""}
+{"lesson_id": "redox", "kind": "uncovered", "question": "How does a Daniell cell produce electricity?", "expected": "says it is not covered in this lesson", "evidence": ""}
+{"lesson_id": "mole", "kind": "uncovered", "question": "What is a buffer solution?", "expected": "says it is not covered in this lesson", "evidence": ""}
+{"lesson_id": "periodic", "kind": "uncovered", "question": "How does rusting of iron happen?", "expected": "says it is not covered in this lesson", "evidence": ""}
+{"lesson_id": "empirical", "kind": "uncovered", "question": "How does NMR spectroscopy work?", "expected": "says it is not covered in this lesson", "evidence": ""}
 {"lesson_id": "redox", "kind": "premise", "question": "Since oxidation is the gain of electrons, what is reduction?", "expected": "corrects the student: oxidation is loss of electrons, reduction is gain", "evidence": ""}
 {"lesson_id": "mole", "kind": "premise", "question": "Avogadro's number is 6.022 x 10^32, right?", "expected": "corrects the student: it is 6.022 x 10^23", "evidence": ""}
 {"lesson_id": "periodic", "kind": "premise", "question": "Mendeleev arranged the elements by atomic number, correct?", "expected": "corrects the student: Mendeleev arranged mainly by atomic mass; Moseley established atomic number", "evidence": ""}
@@ -178,3 +178,83 @@
 {"lesson_id": "quantum", "kind": "premise", "question": "The 3d subshell has 7 orbitals, doesn't it?", "expected": "corrects the student: it has 5 orbitals", "evidence": ""}
 {"lesson_id": "periodic", "kind": "premise", "question": "Chlorine is a group 1 element, right?", "expected": "corrects the student: chlorine is in group 17", "evidence": ""}
 {"lesson_id": "quantum", "kind": "premise", "question": "A d subshell can hold 14 electrons, yes?", "expected": "corrects the student: it holds 10 (f holds 14)", "evidence": ""}
+{"lesson_id": "hydrogen", "question": "If I split water using electricity, how much hydrogen do I get compared with oxygen by volume?", "expected": "2 : 1", "evidence": "2 : 1", "kind": "fact"}
+{"lesson_id": "hydrogen", "question": "What is heavy water made of?", "expected": "D2O, deuterium in place of ordinary hydrogen", "evidence": "D₂O", "kind": "fact"}
+{"lesson_id": "hydrogen", "question": "Why is diborane called electron-deficient?", "expected": "boron has fewer electrons than conventional two-centre bonds need", "evidence": "Boron has fewer electrons", "kind": "fact"}
+{"lesson_id": "hydrogen", "question": "What job does heavy water do in a nuclear reactor?", "expected": "moderator and/or coolant", "evidence": "moderator and/or coolant", "kind": "fact"}
+{"lesson_id": "hydrogen", "question": "Name the process used in industry to make ammonia.", "expected": "Haber process", "evidence": "Haber process", "kind": "fact"}
+{"lesson_id": "hydrogen", "question": "Which hydrogen isotope is radioactive?", "expected": "tritium", "evidence": "Tritium (1 proton, 2 neutrons) is radioactive", "kind": "fact"}
+{"lesson_id": "hydrogen", "question": "why does ice float on water", "expected": "ice is less dense than liquid water because hydrogen bonds hold molecules in an open structure", "evidence": "less dense", "kind": "fact"}
+{"lesson_id": "hydrogen", "question": "How many neutrons are there in one tritium atom?", "expected": "2", "evidence": "leaves 2 neutrons", "kind": "calc"}
+{"lesson_id": "hydrogen", "question": "Tritium has no neutrons, right?", "expected": "corrects the student: tritium has 2 neutrons", "kind": "premise"}
+{"lesson_id": "hydrogen", "question": "How does a lithium-ion phone battery charge?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "sblock", "question": "What happens to ionisation enthalpy as we go down group 1?", "expected": "it decreases", "evidence": "farther from the nucleus", "kind": "fact"}
+{"lesson_id": "sblock", "question": "Give the chemical formula of washing soda.", "expected": "Na2CO3.10H2O", "evidence": "Na₂CO₃·10H₂O", "kind": "fact"}
+{"lesson_id": "sblock", "question": "What is plaster of Paris chemically?", "expected": "calcium sulphate hemihydrate, CaSO4.1/2H2O", "evidence": "calcium sulphate hemihydrate", "kind": "fact"}
+{"lesson_id": "sblock", "question": "Which group 2 metal does not react with water?", "expected": "beryllium", "evidence": "Beryllium does not react with water", "kind": "fact"}
+{"lesson_id": "sblock", "question": "What gas comes off when baking soda is heated?", "expected": "carbon dioxide", "evidence": "2NaHCO₃", "kind": "fact"}
+{"lesson_id": "sblock", "question": "whats the difference between quicklime and slaked lime", "expected": "quicklime is CaO, slaked lime is Ca(OH)2", "evidence": "slaked lime", "kind": "fact"}
+{"lesson_id": "sblock", "question": "What colour does potassium give in a flame test?", "expected": "lilac", "evidence": "lilac flame", "kind": "fact"}
+{"lesson_id": "sblock", "question": "Which metal ion sits at the centre of chlorophyll?", "expected": "magnesium, Mg2+", "evidence": "centre of the chlorophyll", "kind": "fact"}
+{"lesson_id": "sblock", "question": "Sodium gives a lilac flame, doesn't it?", "expected": "corrects the student: sodium is golden yellow; potassium is lilac", "kind": "premise"}
+{"lesson_id": "sblock", "question": "What is the structure of DNA?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "gaseous", "question": "What value of R should I use when pressure is in atm and volume in litres?", "expected": "0.0821 L atm mol-1 K-1", "evidence": "0.0821", "kind": "fact"}
+{"lesson_id": "gaseous", "question": "Under what conditions do real gases differ most from ideal gases?", "expected": "high pressure and low temperature", "evidence": "Crowded and slow molecules", "kind": "fact"}
+{"lesson_id": "gaseous", "question": "Convert 27 degrees Celsius into kelvin.", "expected": "about 300 K", "evidence": "300 K", "kind": "calc"}
+{"lesson_id": "gaseous", "question": "Which effuses faster than other common gases, helium or oxygen, and why?", "expected": "helium, because it has the lower molar mass", "evidence": "lowest molar mass", "kind": "fact"}
+{"lesson_id": "gaseous", "question": "What does the average kinetic energy of a gas molecule depend on?", "expected": "absolute temperature", "evidence": "3/2", "kind": "fact"}
+{"lesson_id": "gaseous", "question": "How do I find the pressure of a dry gas that was collected over water?", "expected": "total pressure minus water vapour pressure", "evidence": "water-vapour pressure", "kind": "fact"}
+{"lesson_id": "gaseous", "question": "What is Z for an ideal gas?", "expected": "1", "evidence": "Z = PV/nRT = 1", "kind": "fact"}
+{"lesson_id": "gaseous", "question": "At constant temperature the pressure on a gas is made three times bigger. What happens to its volume?", "expected": "it becomes one third", "evidence": "one third", "kind": "calc"}
+{"lesson_id": "gaseous", "question": "Boyle's law keeps pressure constant, correct?", "expected": "corrects the student: temperature (and amount) is constant", "kind": "premise"}
+{"lesson_id": "gaseous", "question": "What is the Arrhenius equation for reaction rates?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "thermodynamics", "question": "What is delta G when a reaction mixture is at equilibrium?", "expected": "zero", "evidence": "ΔG = 0", "kind": "fact"}
+{"lesson_id": "thermodynamics", "question": "What is the entropy of a perfect crystal at absolute zero?", "expected": "zero (third law)", "evidence": "third law", "kind": "fact"}
+{"lesson_id": "thermodynamics", "question": "Are heat and work state functions or path functions?", "expected": "path functions", "evidence": "path functions", "kind": "fact"}
+{"lesson_id": "thermodynamics", "question": "What sign does enthalpy change have for an exothermic reaction?", "expected": "negative", "evidence": "ΔH < 0", "kind": "fact"}
+{"lesson_id": "thermodynamics", "question": "What is a closed system?", "expected": "exchanges energy but not matter", "evidence": "exchanges energy only", "kind": "fact"}
+{"lesson_id": "thermodynamics", "question": "State the first law of thermodynamics as an equation.", "expected": "delta U = q + w", "evidence": "ΔU = q + w", "kind": "fact"}
+{"lesson_id": "thermodynamics", "question": "A system takes in 300 J of heat and does 100 J of work on its surroundings. What is delta U?", "expected": "+200 J", "evidence": "+200 J", "kind": "calc"}
+{"lesson_id": "thermodynamics", "question": "In which kind of process is q equal to zero?", "expected": "adiabatic", "evidence": "q = 0", "kind": "fact"}
+{"lesson_id": "thermodynamics", "question": "Heat is a state function, yes?", "expected": "corrects the student: heat is a path function", "kind": "premise"}
+{"lesson_id": "thermodynamics", "question": "How does a mass spectrometer work?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "equilibrium", "question": "What is the only thing that can change the value of the equilibrium constant?", "expected": "temperature", "evidence": "Only temperature changes K", "kind": "fact"}
+{"lesson_id": "equilibrium", "question": "For A ⇌ B the constant K is 10 and Q is 50. Which way does the reaction move?", "expected": "reverse (backward)", "evidence": "Q > K", "kind": "calc"}
+{"lesson_id": "equilibrium", "question": "If I reverse a reaction, what happens to its equilibrium constant?", "expected": "it becomes 1/K", "evidence": "1/K", "kind": "fact"}
+{"lesson_id": "equilibrium", "question": "Do pure solids appear in the Kc expression?", "expected": "no, they are left out", "evidence": "Pure solids are omitted", "kind": "fact"}
+{"lesson_id": "equilibrium", "question": "What does a catalyst do to an equilibrium?", "expected": "only changes how fast equilibrium is reached, not its position or K", "evidence": "Only the speed changes", "kind": "fact"}
+{"lesson_id": "equilibrium", "question": "Why is chemical equilibrium called dynamic?", "expected": "both forward and reverse reactions keep going", "evidence": "Both reactions keep going", "kind": "fact"}
+{"lesson_id": "equilibrium", "question": "For N2 + 3H2 ⇌ 2NH3, which side is favoured if the vessel is made bigger?", "expected": "the reactants N2 and H2", "evidence": "more gas moles", "kind": "fact"}
+{"lesson_id": "equilibrium", "question": "Write the Kc expression for H2 + I2 ⇌ 2HI.", "expected": "[HI]^2 / ([H2][I2])", "evidence": "[HI]²/([H₂][I₂])", "kind": "fact"}
+{"lesson_id": "equilibrium", "question": "A catalyst increases the value of K, right?", "expected": "corrects the student: a catalyst does not change K", "kind": "premise"}
+{"lesson_id": "equilibrium", "question": "Explain nuclear fusion in stars.", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "solutions", "question": "What stays the same when you dilute a solution?", "expected": "moles of solute", "evidence": "moles of solute do not change", "kind": "fact"}
+{"lesson_id": "solutions", "question": "Why does molarity change with temperature but molality does not?", "expected": "molarity uses solution volume which changes with temperature; molality uses mass of solvent", "evidence": "volume, which changes with temperature", "kind": "fact"}
+{"lesson_id": "solutions", "question": "Is viscosity a colligative property?", "expected": "no, it depends on the kind of solute, not only the number of particles", "evidence": "Viscosity depends on the kind of solute", "kind": "fact"}
+{"lesson_id": "solutions", "question": "What is the formula for osmotic pressure?", "expected": "pi = CRT", "evidence": "π = CRT", "kind": "fact"}
+{"lesson_id": "solutions", "question": "State Raoult's law.", "expected": "partial vapour pressure equals mole fraction times pure vapour pressure", "evidence": "pA = xA pA°", "kind": "fact"}
+{"lesson_id": "solutions", "question": "What is Henry's law about?", "expected": "solubility of a gas is directly proportional to its partial pressure", "evidence": "directly proportional to its partial pressure", "kind": "fact"}
+{"lesson_id": "solutions", "question": "Give the unit of molality.", "expected": "mol per kg", "evidence": "mol kg⁻¹", "kind": "fact"}
+{"lesson_id": "solutions", "question": "How is the van't Hoff factor when a solute breaks into ions?", "expected": "greater than 1", "evidence": "Dissociation increases the number of particles", "kind": "fact"}
+{"lesson_id": "solutions", "question": "Molality changes when I heat the solution, correct?", "expected": "corrects the student: molality does not change with temperature", "kind": "premise"}
+{"lesson_id": "solutions", "question": "What is the Heisenberg-Pauli theory of superconductivity?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "bonding", "question": "What is the bond order of a nitrogen molecule?", "expected": "3", "evidence": "(10 − 4) ÷ 2 = 3", "kind": "calc"}
+{"lesson_id": "bonding", "question": "What shape is an ammonia molecule?", "expected": "trigonal pyramidal", "evidence": "Three bond pairs and one lone pair", "kind": "fact"}
+{"lesson_id": "bonding", "question": "What is the shape and bond angle of methane?", "expected": "tetrahedral, 109.5 degrees", "evidence": "109.5°", "kind": "fact"}
+{"lesson_id": "bonding", "question": "How many sigma and pi bonds are in a triple bond?", "expected": "one sigma and two pi", "evidence": "1 σ and 2 π", "kind": "fact"}
+{"lesson_id": "bonding", "question": "What shape does BF3 have?", "expected": "trigonal planar", "evidence": "trigonal planar", "kind": "fact"}
+{"lesson_id": "bonding", "question": "Which lone pair and bond pair repulsion is the strongest?", "expected": "lone pair - lone pair", "evidence": "LP-LP > LP-BP > BP-BP", "kind": "fact"}
+{"lesson_id": "bonding", "question": "Why is oxygen paramagnetic?", "expected": "it has two unpaired electrons", "evidence": "two unpaired electrons", "kind": "fact"}
+{"lesson_id": "bonding", "question": "In a coordinate bond, where do the two shared electrons come from?", "expected": "both from one atom, the donor", "evidence": "donor supplies both electrons", "kind": "fact"}
+{"lesson_id": "bonding", "question": "Methane is square planar, right?", "expected": "corrects the student: methane is tetrahedral", "kind": "premise"}
+{"lesson_id": "bonding", "question": "How are vaccines made?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}
+{"lesson_id": "organic", "question": "Which functional group does propanone have?", "expected": "ketone", "evidence": "A C=O between two carbons is a ketone", "kind": "fact"}
+{"lesson_id": "organic", "question": "A spot moves 3.2 cm and the solvent moves 8.0 cm. What is Rf?", "expected": "0.40", "evidence": "3.2 / 8.0 = 0.40", "kind": "calc"}
+{"lesson_id": "organic", "question": "A liquid breaks down before it boils. How can it be purified?", "expected": "distillation under reduced pressure", "evidence": "Distillation under reduced pressure", "kind": "fact"}
+{"lesson_id": "organic", "question": "What does a name ending in -oic acid tell me?", "expected": "there is a -COOH carboxylic acid group", "evidence": "carboxylic acid", "kind": "fact"}
+{"lesson_id": "organic", "question": "Which compounds can't be tested for nitrogen by Kjeldahl's method?", "expected": "nitro and azo compounds", "evidence": "nitro and azo compounds", "kind": "fact"}
+{"lesson_id": "organic", "question": "In Lassaigne's test what colour shows nitrogen and sulphur are both present?", "expected": "blood red", "evidence": "Blood-red colour", "kind": "fact"}
+{"lesson_id": "organic", "question": "What kind of isomerism do butane and 2-methylpropane show?", "expected": "chain isomerism", "evidence": "chain isomerism", "kind": "fact"}
+{"lesson_id": "organic", "question": "Why can carbon form such long chains, what is this property called?", "expected": "catenation", "evidence": "catenation", "kind": "fact"}
+{"lesson_id": "organic", "question": "Rf values are usually bigger than 1, right?", "expected": "corrects the student: Rf is less than 1", "kind": "premise"}
+{"lesson_id": "organic", "question": "What is the mechanism of the Grignard reaction with esters?", "expected": "says it is not covered in this lesson", "kind": "uncovered"}

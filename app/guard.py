@@ -89,26 +89,33 @@ def retryable(error: LLMError) -> bool:
 
 class GuardedLLM:
     def __init__(self, main, fallback=None, meter: Meter = METER):
-        self.main, self.fallback, self.meter = main, fallback, meter
+        # Backups are tried in order: a spare model of the same provider, then another provider.
+        self.fallbacks = [fallback] if fallback and not isinstance(fallback, (list, tuple)) else list(fallback or [])
+        self.fallback = self.fallbacks[0] if self.fallbacks else None
+        self.main, self.meter = main, meter
 
     def generate(self, system: str, user: str, schema: dict | None = None) -> str:
         self.meter.admit()
         started = time.monotonic()
         try:
-            try:
-                answer = self.main.generate(system, user, schema)
-            except LLMError as error:
-                if not (self.fallback and retryable(error)):
-                    raise
-                self.meter.count("fallbacks")
-                log.warning("model call failed (%s), trying the fallback model", error)
-                answer = self.fallback.generate(system, user, schema)
+            answer = self._generate(system, user, schema)
         except LLMError as error:
             self.meter.finish((time.monotonic() - started) * 1000, ok=False)
             log.error("model call failed: %s", error)
             raise
         self.meter.finish((time.monotonic() - started) * 1000, ok=True)
         return answer
+
+    def _generate(self, system: str, user: str, schema: dict | None) -> str:
+        models = [self.main, *self.fallbacks]
+        for number, model in enumerate(models, 1):
+            try:
+                return model.generate(system, user, schema)
+            except LLMError as failed:
+                if number == len(models) or not retryable(failed):
+                    raise
+                self.meter.count("fallbacks")
+                log.warning("model call failed (%s), trying the next model", failed)
 
 
 class GuardedEmbedder:

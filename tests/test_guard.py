@@ -198,3 +198,22 @@ def test_meter_is_safe_to_use_from_many_threads(monkeypatch):
     with ThreadPoolExecutor(20) as pool:
         list(pool.map(attempt, range(200)))
     assert sum(outcomes) == 50
+
+
+def test_backups_are_tried_in_order():
+    main, spare, other = Scripted(LLMError("busy", 429)), Scripted(LLMError("busy", 429)), Scripted("from other")
+    assert GuardedLLM(main, [spare, other]).generate("s", "u") == "from other"
+    assert (main.calls, spare.calls, other.calls) == (1, 1, 1)
+    assert METER.snapshot()["fallbacks"] == 2
+
+
+def test_another_provider_is_added_as_the_last_backup(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setenv("GROQ_FALLBACK_MODEL", "small")
+    monkeypatch.setenv("LLM_FALLBACK_PROVIDER", "gemini")
+    monkeypatch.setenv("GEMINI_API_KEY", "y")
+    assert [m.model for m in get_llm().fallbacks] == ["small", "gemini-3.1-flash-lite"]
+    monkeypatch.delenv("GEMINI_API_KEY")
+    monkeypatch.setattr("app.llm.setting", lambda name, default="": "" if name == "GEMINI_API_KEY" else __import__("os").getenv(name) or default)
+    assert [m.model for m in get_llm().fallbacks] == ["small"]

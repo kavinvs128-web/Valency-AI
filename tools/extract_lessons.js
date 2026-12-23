@@ -14,6 +14,16 @@ const PAGES = {
   periodic: ["PeriodicClassification.jsx", "Periodic Classification of Elements", ["data/periodicData.js"]],
   empirical: ["EmpiricalMolecularFormula.jsx", "Empirical and Molecular Formula"],
   quantum: ["QuantumMechanics.jsx", "Quantum Mechanical Model of the Atom"],
+  hydrogen: ["HydrogenLesson.jsx", "Hydrogen", ["data/hydrogenData.js"]],
+  sblock: ["AlkaliLesson.jsx", "Alkali and Alkaline Earth Metals", ["data/alkaliData.js"]],
+  gaseous: ["GaseousLesson.jsx", "Gaseous State", ["data/gaseousData.js"]],
+  thermodynamics: ["ThermodynamicsLesson.jsx", "Thermodynamics", ["data/thermoData.js"]],
+  equilibrium: ["EquilibriumLesson.jsx", "Physical and Chemical Equilibrium", ["data/equilibriumData.js", "components/equilibrium/problems.js"]],
+  solutions: ["SolutionsLesson.jsx", "Solutions", ["data/solutionsData.js", "components/solutions/problems.js"]],
+  bonding: ["ChemicalBondingLesson.jsx", "Chemical Bonding", ["data/bondingData.js", "components/bonding/problems.js"]],
+  // This lesson's text is split into "stations", so those files are read as page text too.
+  organic: ["OrganicChemistryLesson.jsx", "Fundamentals of Organic Chemistry", ["data/organicData.js"],
+    [1, 2, 3, 4, 5, 6, 7].map((n) => `components/organic/stations/station${n}.jsx`)],
 };
 // Navigation, styling, widget settings and career material are not chemistry lesson text.
 const SKIP_DATA = /nav|career|higherEd|jobs|global|_META$|^SYM$|^FILL$|PRESETS|SYMBOLS|^NAMES$|SUP_MAP|LETTERS|HERO|SHELF|^chain$|^cls$|^skills$|^TREND_SETS$|^NEWLANDS|^PULL|^TREND_PROPS$/i;
@@ -187,7 +197,11 @@ function findData(node, found) {
 
 const read = (file) => parse(fs.readFileSync(path.join(site, "src", file), "utf8"), { sourceType: "module", plugins: ["jsx"] });
 
-for (const [id, [file, title, dataFiles = []]] of Object.entries(PAGES)) {
+// Name lessons to rebuild only those:  node tools/extract_lessons.js <frontend> hydrogen gaseous
+const only = process.argv.slice(3);
+
+for (const [id, [file, title, dataFiles = [], textFiles = []]] of Object.entries(PAGES)) {
+  if (only.length && !only.includes(id)) continue;
   const prose = [];
   const data = [];
   for (const top of read(`pages/${file}`).program.body) {
@@ -195,7 +209,12 @@ for (const [id, [file, title, dataFiles = []]] of Object.entries(PAGES)) {
     if (top.type === "ExportDefaultDeclaration") walkJsx(top.declaration.body, prose);
     findData(top, data);
   }
-  for (const extra of dataFiles) findData(read(extra).program, data);
+  for (const extra of dataFiles.filter((f) => fs.existsSync(path.join(site, "src", f)))) findData(read(extra).program, data);
+  for (const extra of textFiles) {
+    const program = read(extra).program;
+    walkJsx(program, prose);
+    findData(program, data);
+  }
 
   const seen = new Set();
   const kept = [...prose, ...data].filter((line) => {

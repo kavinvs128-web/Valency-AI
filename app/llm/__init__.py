@@ -42,8 +42,15 @@ def get_llm():
     name = setting("LLM_PROVIDER", "fake")
     main = _model(name)
     spare = setting(f"{name.upper()}_FALLBACK_MODEL") if name in ("gemini", "groq") else ""
-    fallback = _model(name, spare) if spare and spare != main.model else None
-    return GuardedLLM(main, fallback)
+    backups = [_model(name, spare)] if spare and spare != main.model else []
+    # Another provider as the last resort, such as Gemini when Groq is over its limit.
+    other = setting("LLM_FALLBACK_PROVIDER")
+    if other and other != name:
+        try:
+            backups.append(_model(other))
+        except LLMError:
+            pass  # no key for the backup provider: run without it
+    return GuardedLLM(main, backups)
 
 
 def get_embedder():
