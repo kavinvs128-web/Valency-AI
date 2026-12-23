@@ -217,3 +217,16 @@ def test_another_provider_is_added_as_the_last_backup(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY")
     monkeypatch.setattr("app.llm.setting", lambda name, default="": "" if name == "GEMINI_API_KEY" else __import__("os").getenv(name) or default)
     assert [m.model for m in get_llm().fallbacks] == ["small"]
+
+
+def test_a_stalled_model_call_times_out_soon_enough_for_the_backup(monkeypatch):
+    from app.llm import providers
+    seen = {}
+    monkeypatch.setattr(providers.httpx, "post", lambda *a, **k: seen.update(k) or (_ for _ in ()).throw(providers.httpx.ReadTimeout("x")))
+    with pytest.raises(LLMError) as error:
+        providers._post("https://example.test", {})
+    assert seen["timeout"] == 25 and "Timeout" in str(error.value)
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "9")
+    with pytest.raises(LLMError):
+        providers._post("https://example.test", {})
+    assert seen["timeout"] == 9

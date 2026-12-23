@@ -2,6 +2,8 @@ import json
 
 import httpx
 
+from app.config import setting
+
 
 class LLMError(Exception):
     def __init__(self, message: str, status: int | None = None, detail: dict | None = None):
@@ -10,9 +12,11 @@ class LLMError(Exception):
         self.detail = detail or {}  # the provider's own error object; never shown to students
 
 
-def _post(url: str, payload: dict, headers: dict | None = None) -> dict:
+def _post(url: str, payload: dict, headers: dict | None = None, timeout: float | None = None) -> dict:
+    # A stalled call must fail soon enough for the backup model to answer before the website gives up (60 s).
+    timeout = timeout or float(setting("LLM_TIMEOUT_SECONDS", "25") or 25)
     try:
-        response = httpx.post(url, json=payload, headers=headers, timeout=120)
+        response = httpx.post(url, json=payload, headers=headers, timeout=timeout)
         response.raise_for_status()
         return response.json()
     except httpx.HTTPStatusError as error:
@@ -47,7 +51,7 @@ class OllamaLLM:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
-        })
+        }, timeout=float(setting("LLM_TIMEOUT_SECONDS", "120") or 120))  # a model on your own computer can be slow
         try:
             return data["message"]["content"]
         except (KeyError, TypeError) as error:
